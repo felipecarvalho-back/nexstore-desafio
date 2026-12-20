@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Core\Session;
 use Dotenv\Dotenv;
 
 $rootPath = dirname(__DIR__);
@@ -22,6 +23,8 @@ $dotenv->safeLoad();
 
 $appConfig = require $rootPath . '/config/app.php';
 date_default_timezone_set($appConfig['timezone'] ?? 'America/Sao_Paulo');
+
+Session::start();
 
 return [
     'app' => $appConfig,

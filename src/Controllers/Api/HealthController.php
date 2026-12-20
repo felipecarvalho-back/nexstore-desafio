@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controllers;
+namespace App\Controllers\Api;
 
 use App\Core\Database;
 use App\Core\JsonResponder;
@@ -11,8 +11,8 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Controller de referência JÁ IMPLEMENTADO (Slim 4 / PSR-7).
- * Use como exemplo de assinatura de rota, leitura de dados e resposta JSON.
+ * Endpoint JSON em tempo real JÁ IMPLEMENTADO.
+ * Alimenta o indicador de status do MySQL na Loja e no Painel Administrativo.
  */
 final class HealthController
 {
@@ -56,7 +56,7 @@ final class HealthController
         return JsonResponder::json($response, [
             'status' => $status,
             'app' => $appConfig['name'],
-            'framework' => 'Slim 4',
+            'architecture' => 'Slim 4 MVC + Live API',
             'php_version' => PHP_VERSION,
             'db_driver' => $dbConfig['driver'],
             'db_name' => $dbConfig['database'],

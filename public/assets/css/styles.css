@@ -1,6 +1,10 @@
 /* =============================================================================
- * NexStore — Helpers mínimos complementares ao Tailwind CSS
+ * NexStore — Helpers mínimos complementares ao Tailwind CSS + Alpine.js
  * ============================================================================= */
+
+[x-cloak] {
+    display: none !important;
+}
 
 .material-symbols-outlined {
     font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;

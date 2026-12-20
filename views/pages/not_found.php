@@ -16,6 +16,6 @@
     <?php endif; ?>
     <div class="mt-6 flex flex-wrap justify-center gap-2.5">
         <a href="/" class="rounded-full bg-light-primary px-6 py-2.5 font-label text-label-lg text-light-on-primary hover:bg-light-primary-container">Voltar para a Vitrine</a>
-        <a href="/pedidos" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-5 py-2.5 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">Ver Pedidos</a>
+        <a href="/admin" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-5 py-2.5 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">Ir ao Painel Admin</a>
     </div>
 </section>

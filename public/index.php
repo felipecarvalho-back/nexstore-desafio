@@ -28,6 +28,7 @@ $errorMiddleware->setDefaultErrorHandler(
     ) use ($app) {
         $path = $request->getUri()->getPath();
         $isApi = $path === '/api' || str_starts_with($path, '/api/');
+        $isAdmin = $path === '/admin' || str_starts_with($path, '/admin/');
 
         $status = 500;
         $errorCode = 'internal_server_error';
@@ -62,11 +63,13 @@ $errorMiddleware->setDefaultErrorHandler(
         return View::render($response, 'not_found', [
             'pageTitle' => $status === 404 ? 'Página não encontrada — NexStore' : 'Erro — NexStore',
             'activeNav' => '',
-            'pageKey' => 'not-found',
+            'adminNav' => '',
+            'sectionTitle' => 'Não encontrado',
+            'sectionSubtitle' => '',
             'statusCode' => $status,
             'errorMessage' => $message,
             'requestedPath' => $path,
-        ], $status);
+        ], $isAdmin ? 'admin' : 'store', $status);
     }
 );
 
