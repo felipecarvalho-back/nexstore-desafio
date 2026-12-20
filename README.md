@@ -5,7 +5,7 @@ Bem-vindo ao desafio **NexStore**! Este repositório entrega a base completa de 
 - **Slim Framework 4** (`slim/slim` + `slim/psr7`) em **arquitetura MVC Server-Side (`View::render`)**
 - **Sessão PHP (`$_SESSION`) e Flash Messages** (padrão *Post/Redirect/Get*)
 - **Endpoints JSON (`/api/*`)** dedicados a **atualizações em tempo real** (autocomplete de busca na vitrine, simulação instantânea de cupom e status do MySQL)
-- **Tailwind CSS + Alpine.js** com o Design System *Editorial Ink & Cobalt* (Stitch)
+- **Tailwind CSS + Alpine.js** com o Design System *Crisp Hardware & Ink* (Stitch)
 - **MySQL via PDO** e **Composer (PSR-4)**
 
 Todo o **front-end (Loja, Login e Backoffice Admin)**, os **3 layouts**, o **schema/seeds MySQL** e as **rotas** já estão prontos para você implementar as regras de negócio no PHP.

@@ -1,5 +1,6 @@
 /* =============================================================================
- * NexStore — Helpers mínimos complementares ao Tailwind CSS + Alpine.js
+ * NexStore — Crisp Hardware & Ink (Stitch Design System)
+ * Helpers mínimos complementares ao Tailwind CSS + Alpine.js
  * ============================================================================= */
 
 [x-cloak] {
@@ -19,19 +20,19 @@
 }
 
 code {
-    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 0.85em;
-    background: #F3F2FE;
-    color: #0037B0;
-    border: 1px solid #DFDEEE;
+    background: #F4F4F5;
+    color: #18181B;
+    border: 1px solid #E4E4E7;
     padding: 1px 6px;
-    border-radius: 6px;
+    border-radius: 4px;
 }
 
 @keyframes toastSlideIn {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(6px);
     }
     to {
         opacity: 1;
@@ -40,5 +41,5 @@ code {
 }
 
 .toast-enter {
-    animation: toastSlideIn 160ms ease-out;
+    animation: toastSlideIn 150ms ease-out;
 }

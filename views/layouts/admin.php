@@ -11,8 +11,8 @@ $adminName = (string) ($authUser['name'] ?? 'Administrador NexStore');
 $adminEmail = (string) ($authUser['email'] ?? 'admin@nexstore.com.br');
 
 $sideLink = static fn (bool $active): string => $active
-    ? 'flex items-center gap-3 rounded-md bg-light-primary px-3.5 py-2.5 font-label text-label-lg text-light-on-primary shadow-sm'
-    : 'flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface';
+    ? 'flex items-center gap-3 rounded bg-light-primary px-3 py-2 font-label text-label-lg text-light-on-primary'
+    : 'flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface';
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -26,62 +26,62 @@ $sideLink = static fn (bool $active): string => $active
             x-cloak
             x-show="sidebarOpen"
             @click="sidebarOpen = false"
-            class="fixed inset-0 z-40 bg-light-on-surface/45 backdrop-blur-[2px] lg:hidden"
+            class="fixed inset-0 z-40 bg-light-on-surface/40 lg:hidden"
         ></div>
 
         <!-- Sidebar Administrativa -->
         <aside
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-            class="fixed inset-y-0 left-0 z-50 flex w-72 shrink-0 flex-col justify-between border-r border-light-outline-variant bg-light-surface-container-lowest p-5 transition-transform duration-200 lg:static"
+            class="fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col justify-between border-r border-light-outline-variant bg-light-surface-container-lowest p-4 transition-transform duration-150 lg:static"
             aria-label="Menu do Painel Administrativo"
         >
             <div class="flex flex-col gap-6">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-4">
                     <a href="/admin" class="flex items-center gap-2.5">
-                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-md bg-light-primary text-light-on-primary" aria-hidden="true">
-                            <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-light-primary text-light-on-primary" aria-hidden="true">
+                            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
                         </span>
                         <div class="flex flex-col">
-                            <span class="font-headline text-title-lg leading-none text-light-on-surface">NexStore</span>
-                            <span class="mt-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-light-secondary">Backoffice</span>
+                            <span class="font-headline text-title-md leading-none text-light-on-surface">NexStore</span>
+                            <span class="mt-1 font-mono text-[11px] uppercase tracking-wider text-light-secondary">Backoffice</span>
                         </div>
                     </a>
-                    <button type="button" @click="sidebarOpen = false" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low lg:hidden" aria-label="Fechar menu">
+                    <button type="button" @click="sidebarOpen = false" class="inline-flex h-8 w-8 items-center justify-center rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low lg:hidden" aria-label="Fechar menu">
                         <span class="material-symbols-outlined text-[18px]">close</span>
                     </button>
                 </div>
 
                 <div>
-                    <span class="mb-2 block px-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-light-on-surface-variant">Operação</span>
+                    <span class="mb-2 block px-3 font-mono text-[11px] uppercase tracking-wider text-light-on-surface-variant">Operação</span>
                     <nav class="flex flex-col gap-1">
                         <a href="/admin" class="<?= $sideLink(($adminNav ?? '') === 'dashboard') ?>">
-                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
                             <span>Visão Geral</span>
                         </a>
                         <a href="/admin/produtos" class="<?= $sideLink(($adminNav ?? '') === 'products') ?>">
-                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
                             <span>Produtos &amp; Estoque</span>
                         </a>
                         <a href="/admin/pedidos" class="<?= $sideLink(($adminNav ?? '') === 'orders') ?>">
-                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
                             <span>Pedidos da Loja</span>
                         </a>
                         <a href="/admin/cupons" class="<?= $sideLink(($adminNav ?? '') === 'coupons') ?>">
-                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
                             <span>Cupons de Desconto</span>
                         </a>
                     </nav>
                 </div>
 
                 <div>
-                    <span class="mb-2 block px-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-light-on-surface-variant">Atalhos</span>
+                    <span class="mb-2 block px-3 font-mono text-[11px] uppercase tracking-wider text-light-on-surface-variant">Atalhos</span>
                     <nav class="flex flex-col gap-1">
-                        <a href="/" class="flex items-center gap-3 rounded-md px-3.5 py-2 font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
-                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+                        <a href="/" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
                             <span>Abrir Vitrine da Loja</span>
                         </a>
-                        <a href="/login" class="flex items-center gap-3 rounded-md px-3.5 py-2 font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
-                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock_person</span>
+                        <a href="/login" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_person</span>
                             <span>Tela de Login</span>
                         </a>
                     </nav>
@@ -89,8 +89,8 @@ $sideLink = static fn (bool $active): string => $active
             </div>
 
             <div class="flex flex-col gap-3 border-t border-light-outline-variant pt-4">
-                <div class="flex items-center gap-3 rounded-md bg-light-surface-container-low p-3">
-                    <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-primary text-label-lg font-bold text-light-on-primary">A</span>
+                <div class="flex items-center gap-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-low p-2.5">
+                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded bg-light-primary font-mono text-mono-md font-semibold text-light-on-primary">AD</span>
                     <div class="min-w-0 flex-1">
                         <strong class="block truncate text-label-lg text-light-on-surface"><?= htmlspecialchars($adminName, ENT_QUOTES, 'UTF-8') ?></strong>
                         <span class="block truncate font-mono text-[11px] text-light-on-surface-variant"><?= htmlspecialchars($adminEmail, ENT_QUOTES, 'UTF-8') ?></span>
@@ -98,8 +98,8 @@ $sideLink = static fn (bool $active): string => $active
                 </div>
 
                 <form method="POST" action="/logout">
-                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-sm font-semibold text-light-on-surface hover:bg-light-surface-container-low">
-                        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">logout</span>
+                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-label text-label-lg text-light-on-surface transition-colors duration-state-change hover:border-light-outline hover:bg-light-surface-container-low">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
                         <span>Encerrar sessão</span>
                     </button>
                 </form>
@@ -111,8 +111,8 @@ $sideLink = static fn (bool $active): string => $active
             <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest px-6 py-3.5">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <button type="button" @click="sidebarOpen = true" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low lg:hidden" aria-label="Abrir menu">
-                            <span class="material-symbols-outlined text-[20px]">menu</span>
+                        <button type="button" @click="sidebarOpen = true" class="inline-flex h-8 w-8 items-center justify-center rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low lg:hidden" aria-label="Abrir menu">
+                            <span class="material-symbols-outlined text-[18px]">menu</span>
                         </button>
                         <div>
                             <h1 class="font-headline text-title-lg text-light-on-surface"><?= htmlspecialchars($sectionTitle ?? 'Painel Administrativo', ENT_QUOTES, 'UTF-8') ?></h1>
@@ -122,11 +122,11 @@ $sideLink = static fn (bool $active): string => $active
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
                         <button
                             type="button"
                             @click="$store.realtime.checkHealth()"
-                            class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:border-light-primary hover:text-light-on-surface"
+                            class="inline-flex items-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-mono text-mono-md text-light-on-surface-variant transition-colors duration-state-change hover:border-light-outline hover:text-light-on-surface"
                             title="Verificar conexão MySQL em tempo real"
                         >
                             <span
@@ -141,7 +141,7 @@ $sideLink = static fn (bool $active): string => $active
                             <span x-text="$store.realtime.health.label">MySQL...</span>
                         </button>
 
-                        <a href="/" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-1.5 font-label text-label-sm font-semibold text-light-on-surface hover:bg-light-surface-container-low">
+                        <a href="/" class="inline-flex items-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-1.5 font-label text-label-lg text-light-on-surface transition-colors duration-state-change hover:border-light-outline hover:bg-light-surface-container-low">
                             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
                             <span>Ver Loja</span>
                         </a>
@@ -153,7 +153,7 @@ $sideLink = static fn (bool $active): string => $active
                 <section
                     x-cloak
                     x-show="$store.realtime.banner.visible"
-                    class="flex flex-wrap items-center justify-between gap-gutter-md rounded-md border border-amber-300 bg-warning-container px-4 py-3 text-body-md text-on-warning-container"
+                    class="flex flex-wrap items-center justify-between gap-gutter-md rounded-md border border-warning/35 bg-warning-container px-4 py-3 text-body-md text-on-warning-container"
                     role="status"
                 >
                     <div class="flex flex-wrap items-center gap-2">
