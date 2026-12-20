@@ -5,17 +5,18 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\Database;
-use App\Core\Request;
-use App\Core\Response;
+use App\Core\JsonResponder;
 use PDOException;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Controller de referência JÁ IMPLEMENTADO.
- * Use como exemplo de uso de Request, Response e Database.
+ * Controller de referência JÁ IMPLEMENTADO (Slim 4 / PSR-7).
+ * Use como exemplo de assinatura de rota, leitura de dados e resposta JSON.
  */
 final class HealthController
 {
-    public function show(Request $request): void
+    public function show(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         $appConfig = require BASE_PATH . '/config/app.php';
         $dbConfig = Database::config();
@@ -52,9 +53,10 @@ final class HealthController
             }
         }
 
-        Response::json([
+        return JsonResponder::json($response, [
             'status' => $status,
             'app' => $appConfig['name'],
+            'framework' => 'Slim 4',
             'php_version' => PHP_VERSION,
             'db_driver' => $dbConfig['driver'],
             'db_name' => $dbConfig['database'],

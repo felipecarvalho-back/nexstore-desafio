@@ -2,32 +2,72 @@
 
 declare(strict_types=1);
 
-use App\Core\Request;
-use App\Core\Router;
+use App\Core\JsonResponder;
+use App\Core\View;
+use Psr\Http\Message\ServerRequestInterface;
+use Slim\Exception\HttpMethodNotAllowedException;
+use Slim\Exception\HttpNotFoundException;
+use Slim\Factory\AppFactory;
 
 $config = require dirname(__DIR__) . '/bootstrap/app.php';
+$debug = (bool) ($config['app']['debug'] ?? false);
 
-$request = Request::capture();
-$path = $request->path();
+$app = AppFactory::create();
+$app->addBodyParsingMiddleware();
+$app->addRoutingMiddleware();
 
-if ($path === '/api' || str_starts_with($path, '/api/')) {
-    $router = new Router();
-    $registerRoutes = require BASE_PATH . '/config/routes.php';
-    $registerRoutes($router);
-    $router->dispatch($request, (bool) ($config['app']['debug'] ?? false));
-    exit;
-}
+$registerRoutes = require BASE_PATH . '/config/routes.php';
+$registerRoutes($app);
 
-if ($path === '/') {
-    $appName = (string) ($config['app']['name'] ?? 'NexStore - Desafio PHP');
-    $lowStockThreshold = (int) ($config['app']['low_stock_threshold'] ?? 5);
-    require BASE_PATH . '/views/home.php';
-    exit;
-}
+$errorMiddleware = $app->addErrorMiddleware($debug, true, true);
+$errorMiddleware->setDefaultErrorHandler(
+    static function (
+        ServerRequestInterface $request,
+        Throwable $exception,
+        bool $displayErrorDetails
+    ) use ($app) {
+        $path = $request->getUri()->getPath();
+        $isApi = $path === '/api' || str_starts_with($path, '/api/');
 
-http_response_code(404);
-header('Content-Type: text/html; charset=utf-8');
-echo '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>404 — Não encontrado</title>';
-echo '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#e2e8f0;font-family:system-ui,sans-serif}';
-echo 'a{color:#60a5fa;text-decoration:none}a:hover{text-decoration:underline}.box{text-align:center;padding:2rem;border:1px solid #1e293b;border-radius:16px;background:#111827}</style></head>';
-echo '<body><div class="box"><h1>404</h1><p>Página não encontrada: <code>' . htmlspecialchars($path, ENT_QUOTES, 'UTF-8') . '</code></p><p><a href="/">Voltar para a NexStore</a></p></div></body></html>';
+        $status = 500;
+        $errorCode = 'internal_server_error';
+        $message = $displayErrorDetails
+            ? $exception->getMessage()
+            : 'Ocorreu um erro interno ao processar a requisição.';
+
+        if ($exception instanceof HttpNotFoundException) {
+            $status = 404;
+            $errorCode = 'not_found';
+            $message = sprintf('Rota não encontrada: %s %s', $request->getMethod(), $path);
+        } elseif ($exception instanceof HttpMethodNotAllowedException) {
+            $status = 405;
+            $errorCode = 'method_not_allowed';
+            $message = sprintf('Método %s não permitido para %s.', $request->getMethod(), $path);
+        }
+
+        $response = $app->getResponseFactory()->createResponse();
+
+        if ($isApi) {
+            $payload = [
+                'error' => $errorCode,
+                'message' => $message,
+            ];
+            if ($displayErrorDetails && $status === 500) {
+                $payload['exception'] = $exception::class;
+                $payload['file'] = $exception->getFile() . ':' . $exception->getLine();
+            }
+            return JsonResponder::json($response, $payload, $status);
+        }
+
+        return View::render($response, 'not_found', [
+            'pageTitle' => $status === 404 ? 'Página não encontrada — NexStore' : 'Erro — NexStore',
+            'activeNav' => '',
+            'pageKey' => 'not-found',
+            'statusCode' => $status,
+            'errorMessage' => $message,
+            'requestedPath' => $path,
+        ], $status);
+    }
+);
+
+$app->run();

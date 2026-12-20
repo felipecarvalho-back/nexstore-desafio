@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Request;
-use App\Core\Response;
+use App\Core\JsonResponder;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * @todo Implementar criação, listagem e cancelamento transacional de pedidos.
+ * @todo Implementar criação, listagem, detalhe e cancelamento transacional de pedidos (Slim 4 / PSR-7).
  */
 final class OrderController
 {
@@ -44,11 +45,38 @@ final class OrderController
      *   }
      * }
      */
-    public function index(Request $request): void
+    public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        Response::notImplemented(
+        return JsonResponder::notImplemented(
+            $response,
             'GET /api/orders',
-            'Retorne os pedidos (mais recentes primeiro) com seus itens, código do cupom e o objeto summary para os KPIs.'
+            'Retorne os pedidos (mais recentes primeiro) com seus itens, código do cupom e summary para os KPIs.'
+        );
+    }
+
+    /**
+     * GET /api/orders/{id}
+     *
+     * Usado pela página de comprovante/detalhe do pedido (/pedidos/{id}).
+     * Retornar HTTP 404 se o pedido não existir.
+     *
+     * Resposta esperada (200):
+     * {
+     *   "data": { ...pedido completo com array items e coupon_code }
+     * }
+     *
+     * @param array<string, string> $args
+     */
+    public function show(
+        ServerRequestInterface $request,
+        ResponseInterface $response,
+        array $args = []
+    ): ResponseInterface {
+        $id = $args['id'] ?? '';
+        return JsonResponder::notImplemented(
+            $response,
+            "GET /api/orders/{$id}",
+            'Retorne os dados completos do pedido com seus itens e código do cupom (404 se não existir).'
         );
     }
 
@@ -59,7 +87,7 @@ final class OrderController
      * {
      *   "customer_name": "João Silva",
      *   "customer_email": "joao@example.com",
-     *   "coupon_code": "BEMVINDO10", // opcional (null ou string vazia)
+     *   "coupon_code": "BEMVINDO10", // opcional
      *   "items": [
      *     { "product_id": 1, "quantity": 2 }
      *   ]
@@ -74,11 +102,12 @@ final class OrderController
      * 6. Inserir em orders, order_items, decrementar products.stock e registrar saídas em stock_movements (type = 'out').
      * 7. Retornar HTTP 201 com { "message": "...", "data": { ...pedido completo com items } }.
      */
-    public function store(Request $request): void
+    public function store(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        Response::notImplemented(
+        return JsonResponder::notImplemented(
+            $response,
             'POST /api/orders',
-            'Implemente criação transacional: lock nos produtos (FOR UPDATE), recálculo de valores, validação do cupom e baixa de estoque.'
+            'Implemente criação transacional: lock nos produtos (FOR UPDATE), recálculo de valores, cupom e baixa de estoque.'
         );
     }
 
@@ -93,13 +122,19 @@ final class OrderController
      *    em stock_movements (type = 'reversal', order_id = pedido.id).
      * 5. Opcional (diferencial Pleno): se o pedido usou cupom, decrementar coupons.used_count (mínimo 0).
      * 6. Retornar HTTP 200 com { "message": "...", "data": { ...pedido atualizado } }.
+     *
+     * @param array<string, string> $args
      */
-    public function cancel(Request $request): void
-    {
-        $id = $request->param('id');
-        Response::notImplemented(
+    public function cancel(
+        ServerRequestInterface $request,
+        ResponseInterface $response,
+        array $args = []
+    ): ResponseInterface {
+        $id = $args['id'] ?? '';
+        return JsonResponder::notImplemented(
+            $response,
             "POST /api/orders/{$id}/cancel",
-            'Execute em transação PDO, valide status atual (409 se já cancelado), estorne estoque e grave reversal em stock_movements.'
+            'Execute em transação PDO, valide status atual (409 se já cancelado), estorne estoque e grave reversal.'
         );
     }
 }

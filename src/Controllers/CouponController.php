@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Request;
-use App\Core\Response;
+use App\Core\JsonResponder;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * @todo Implementar consulta e validação de cupons de desconto.
+ * @todo Implementar consulta e validação de cupons de desconto (Slim 4 / PSR-7).
  */
 final class CouponController
 {
@@ -32,11 +33,12 @@ final class CouponController
      *   ]
      * }
      */
-    public function index(Request $request): void
+    public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        Response::notImplemented(
+        return JsonResponder::notImplemented(
+            $response,
             'GET /api/coupons',
-            'Liste todos os cupons ordenados por id ou code para exibir na aba Cupons de Teste.'
+            'Liste todos os cupons ordenados por id ou code para exibir em /admin/cupons.'
         );
     }
 
@@ -64,9 +66,10 @@ final class CouponController
      *   "message": "Cupom aplicado com sucesso!"
      * }
      */
-    public function validate(Request $request): void
+    public function validate(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        Response::notImplemented(
+        return JsonResponder::notImplemented(
+            $response,
             'POST /api/coupons/validate',
             'Valide existência, status ativo, expiração, limite de usos e valor mínimo antes de calcular o desconto.'
         );
