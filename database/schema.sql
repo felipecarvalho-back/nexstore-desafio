@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS products (
     sku VARCHAR(40) NOT NULL UNIQUE,
     name VARCHAR(150) NOT NULL,
     category VARCHAR(60) NOT NULL,
+    description TEXT NULL,
     price DECIMAL(10, 2) NOT NULL,
     stock INT NOT NULL DEFAULT 0,
     active TINYINT(1) NOT NULL DEFAULT 1,

@@ -3,15 +3,15 @@
 -- Seeds iniciais para desenvolvimento e testes de regras de negócio
 -- =============================================================================
 
-INSERT IGNORE INTO products (id, sku, name, category, price, stock, active) VALUES
-    (1, 'PER-001', 'Teclado Mecânico RGB Switch Brown', 'Periféricos', 349.90, 14, 1),
-    (2, 'PER-002', 'Mouse Wireless Ergonômico 16000 DPI', 'Periféricos', 229.90, 22, 1),
-    (3, 'MON-001', 'Monitor IPS 27" QHD 165Hz', 'Monitores', 1699.00, 2, 1),
-    (4, 'AUD-001', 'Headset Studio Cancelamento de Ruído', 'Áudio', 489.00, 8, 1),
-    (5, 'HW-001', 'SSD NVMe Gen4 1TB M.2', 'Hardware', 429.90, 0, 1),
-    (6, 'MOB-001', 'Cadeira Ergonômica Mesh Pro', 'Mobiliário', 1299.00, 5, 1),
-    (7, 'PER-003', 'Webcam Full HD 60fps com Microfone', 'Periféricos', 279.00, 11, 1),
-    (8, 'HW-002', 'Placa de Captura USB-C 4K (Descontinuada)', 'Hardware', 599.00, 3, 0);
+INSERT IGNORE INTO products (id, sku, name, category, description, price, stock, active) VALUES
+    (1, 'PER-001', 'Teclado Mecânico RGB Switch Brown', 'Periféricos', 'Layout ABNT2 com switches mecânicos táteis Brown, keycaps double-shot em PBT, iluminação RGB por tecla e cabo USB-C removível.', 349.90, 14, 1),
+    (2, 'PER-002', 'Mouse Wireless Ergonômico 16000 DPI', 'Periféricos', 'Sensor óptico de alta precisão até 16000 DPI, conexão dual-mode (2.4 GHz + Bluetooth), 70 horas de bateria e design anatômico para longas jornadas.', 229.90, 22, 1),
+    (3, 'MON-001', 'Monitor IPS 27" QHD 165Hz', 'Monitores', 'Painel IPS de 27 polegadas com resolução 2560x1440 (QHD), taxa de atualização de 165Hz, 1ms GtG, cobertura 99% sRGB e suporte ajustável em altura.', 1699.00, 2, 1),
+    (4, 'AUD-001', 'Headset Studio Cancelamento de Ruído', 'Áudio', 'Drivers de 50mm calibrados para estúdio, cancelamento ativo de ruído híbrido, microfone boom destacável e almofadas em espuma viscoelástica.', 489.00, 8, 1),
+    (5, 'HW-001', 'SSD NVMe Gen4 1TB M.2', 'Hardware', 'Interface PCIe 4.0 x4 com leitura sequencial de até 7000 MB/s e gravação de 5500 MB/s. Ideal para sistemas operacionais, jogos e compilação rápida.', 429.90, 0, 1),
+    (6, 'MOB-001', 'Cadeira Ergonômica Mesh Pro', 'Mobiliário', 'Encosto em tela mesh respirável, suporte lombar dinâmico, braços 4D, pistão classe 4 e mecanismo relax com inclinação travável.', 1299.00, 5, 1),
+    (7, 'PER-003', 'Webcam Full HD 60fps com Microfone', 'Periféricos', 'Gravação 1080p a 60fps com autofoco rápido, correção automática de luz baixa, tampa física de privacidade e microfone estéreo com redução de ruído.', 279.00, 11, 1),
+    (8, 'HW-002', 'Placa de Captura USB-C 4K (Descontinuada)', 'Hardware', 'Captura externa HDMI para USB-C com passthrough 4K60 HDR e baixa latência. Modelo fora de linha, mantido apenas para histórico e auditoria.', 599.00, 3, 0);
 
 INSERT IGNORE INTO coupons (id, code, type, value, min_order_value, max_uses, used_count, expires_at, active) VALUES
     (1, 'BEMVINDO10', 'percentage', 10.00, 100.00, NULL, 0, NULL, 1),
