@@ -1,6 +1,6 @@
 # NexStore — Desafio Técnico PHP Pleno (Slim 4 + Multipáginas)
 
-Bem-vindo ao desafio **NexStore**! Este repositório entrega um **mini e-commerce multipáginas completo** usando **Slim Framework 4 (`slim/slim` + `slim/psr7`)**, **Composer (PSR-4)**, **MySQL via PDO** e um front-end que funciona tanto **Sem Preview (API Real)** quanto **Com Preview (Demo persistido no navegador)**.
+Bem-vindo ao desafio **NexStore**! Este repositório entrega um **mini e-commerce multipáginas completo** usando **Slim Framework 4 (`slim/slim` + `slim/psr7`)**, **Composer (PSR-4)** e **MySQL via PDO**, conectado 100% diretamente à API REST em `/api/*`.
 
 Seu objetivo é **implementar os 9 endpoints REST restantes** (o `GET /api/health` e todas as 8 páginas web já estão prontas).
 
@@ -18,11 +18,6 @@ Seu objetivo é **implementar os 9 endpoints REST restantes** (o `GET /api/healt
 | `/pedidos/{id}` | Loja | **Comprovante do pedido** com tabela de itens, cupom, datas e cancelamento |
 | `/admin/produtos` | Admin | **Gestão de produtos e estoque** com modais de cadastro e movimentação |
 | `/admin/cupons` | Admin | **Cupons de desconto** com status e atalho para testar no carrinho |
-
-### Sem Preview vs. Com Preview
-No topo direito (e no rodapé) você pode alternar livremente entre:
-- **Sem Preview (`?preview=0`):** consome diretamente os endpoints PHP/MySQL em `/api/*`. Endpoints ainda não implementados retornam `HTTP 501`.
-- **Com Preview (`?preview=1`):** simula todos os 10 endpoints no navegador usando `localStorage`, permitindo navegar por todas as páginas, comprar, aplicar cupons, criar produtos, ajustar estoque e cancelar pedidos com persistência. Use o botão **Resetar Preview** para voltar aos dados iniciais.
 
 ---
 
@@ -42,7 +37,7 @@ desafio/
 │   └── setup.php                 # Cria banco, schema e aplica seeds (--fresh recria tudo)
 ├── public/
 │   ├── assets/css/styles.css     # Estilo completo do e-commerce multipáginas
-│   ├── assets/js/store.js        # Estado compartilhado, carrinho, Preview (localStorage) e HTTP inspector
+│   ├── assets/js/store.js        # Estado compartilhado, carrinho, imagens e HTTP inspector
 │   ├── assets/js/pages.js        # Lógica específica de cada uma das 8 páginas
 │   ├── .htaccess                 # Rewrite para Apache
 │   ├── index.php                 # Bootstrap do Slim 4 (middlewares + error handler JSON/HTML)
@@ -64,7 +59,7 @@ desafio/
 │   ├── Repositories/             # Sugestão: camada de acesso a dados (PDO)
 │   └── Services/                 # Sugestão: regras de negócio e transações
 ├── views/
-│   ├── layouts/base.php          # Header, navbar, toggle preview, HTTP bar e footer
+│   ├── layouts/base.php          # Header, navbar, status da API, HTTP bar e footer
 │   └── pages/                    # home, product_detail, cart, checkout, orders, order_detail, admin_*, not_found
 ├── .env.example
 ├── composer.json

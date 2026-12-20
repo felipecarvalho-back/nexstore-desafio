@@ -10,7 +10,7 @@ use Psr\Http\Message\ServerRequestInterface;
 
 /**
  * Controller das páginas HTML do mini e-commerce (JÁ IMPLEMENTADO).
- * Cada página carrega seus dados via API Real (/api/*) ou Preview (localStorage).
+ * Cada página consome diretamente os endpoints REST da API (/api/*).
  */
 final class PageController
 {

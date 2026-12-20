@@ -51,15 +51,6 @@
                     <span id="healthBadgeText">API...</span>
                 </button>
 
-                <div class="mode-switch" role="group" aria-label="Alternar modo de dados">
-                    <button type="button" class="mode-btn" data-mode="api" title="Consome diretamente os endpoints PHP/MySQL">Sem Preview</button>
-                    <button type="button" class="mode-btn" data-mode="mock" title="Usa dados simulados persistidos no navegador">Com Preview</button>
-                </div>
-
-                <button type="button" id="resetPreviewBtn" class="btn btn-ghost btn-xs hidden" title="Restaurar dados iniciais do Preview">
-                    Resetar
-                </button>
-
                 <a href="/carrinho" class="header-cart-btn">
                     <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
                     <span>Carrinho</span>
@@ -75,7 +66,6 @@
                 <strong id="envBannerTitle">Aviso</strong>
                 <span id="envBannerMessage"></span>
             </div>
-            <button type="button" id="envBannerAction" class="btn btn-sm btn-secondary hidden">Ativar Preview</button>
         </section>
 
         <section class="http-bar" aria-label="Inspector da última chamada HTTP">
@@ -107,9 +97,6 @@
                 <a href="/pedidos">Pedidos</a>
                 <a href="/admin/produtos">Admin Produtos</a>
                 <a href="/admin/cupons">Cupons</a>
-                <span class="footer-sep">|</span>
-                <a href="?preview=0">Sem Preview</a>
-                <a href="?preview=1">Com Preview</a>
             </div>
         </div>
     </footer>

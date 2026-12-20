@@ -139,7 +139,6 @@
             load();
             el('catalogo')?.scrollIntoView({ behavior: 'smooth' });
         });
-        S.onModeChange(load);
         load();
     }
 
@@ -270,7 +269,6 @@
             }
         }
 
-        S.onModeChange(load);
         load();
     }
 
@@ -433,11 +431,6 @@
             feedback.classList.add('hidden');
             render();
         });
-        S.onModeChange(() => {
-            S.setCoupon(null);
-            feedback.classList.add('hidden');
-            render();
-        });
         render();
         if (urlCoupon && S.getCart().length > 0) applyCoupon();
     }
@@ -550,7 +543,6 @@
             window.location.href = createdId ? `/pedidos/${createdId}?created=1` : '/pedidos';
         });
 
-        S.onModeChange(render);
         render();
     }
 
@@ -634,7 +626,6 @@
             });
         });
 
-        S.onModeChange(load);
         load();
     }
 
@@ -739,7 +730,6 @@
             });
         }
 
-        S.onModeChange(load);
         load();
     }
 
@@ -756,8 +746,7 @@
         async function load() {
             const res = await apiRequest('GET', '/api/products?include_inactive=1');
             if (res.status === 501) {
-                tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><strong>Endpoint ainda não implementado (HTTP 501)</strong><p>Implemente <code>GET /api/products?include_inactive=1</code> ou ative <strong>Com Preview</strong> no topo.</p><button type="button" class="btn btn-secondary btn-sm" id="adminSwitchMock">Ativar Preview (Demo)</button></div></td></tr>';
-                el('adminSwitchMock')?.addEventListener('click', () => S.setMode('mock'));
+                tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><strong>Endpoint ainda não implementado (HTTP 501)</strong><p>Implemente <code>GET /api/products?include_inactive=1</code> no back-end PHP.</p></div></td></tr>';
                 return;
             }
             if (!res.ok) {
@@ -853,7 +842,6 @@
             load();
         });
 
-        S.onModeChange(load);
         load();
     }
 
@@ -903,7 +891,6 @@
         }
 
         el('couponsReload').addEventListener('click', load);
-        S.onModeChange(load);
         load();
     }
 

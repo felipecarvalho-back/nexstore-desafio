@@ -2,10 +2,8 @@
     'use strict';
 
     const STORAGE_KEYS = {
-        mode: 'nexstore_mode',
         cart: 'nexstore_cart',
         coupon: 'nexstore_coupon',
-        mockDb: 'nexstore_mock_db_v1',
     };
 
     const lowStockThreshold = Number(document.body.dataset.lowStockThreshold || 5);
@@ -20,95 +18,6 @@
             .replaceAll('>', '&gt;')
             .replaceAll('"', '&quot;')
             .replaceAll("'", '&#039;');
-
-    function defaultMockDb() {
-        return {
-            nextProductId: 9,
-            nextOrderId: 3,
-            products: [
-                {
-                    id: 1, sku: 'PER-001', name: 'Teclado Mecânico RGB Switch Brown', category: 'Periféricos',
-                    description: 'Layout ABNT2 com switches mecânicos táteis Brown, keycaps double-shot em PBT, iluminação RGB por tecla e cabo USB-C removível.',
-                    price: 349.90, stock: 14, active: true,
-                },
-                {
-                    id: 2, sku: 'PER-002', name: 'Mouse Wireless Ergonômico 16000 DPI', category: 'Periféricos',
-                    description: 'Sensor óptico de alta precisão até 16000 DPI, conexão dual-mode (2.4 GHz + Bluetooth), 70 horas de bateria e design anatômico.',
-                    price: 229.90, stock: 22, active: true,
-                },
-                {
-                    id: 3, sku: 'MON-001', name: 'Monitor IPS 27" QHD 165Hz', category: 'Monitores',
-                    description: 'Painel IPS de 27 polegadas QHD (2560x1440), taxa de atualização de 165Hz, 1ms GtG, cobertura 99% sRGB e suporte ajustável em altura.',
-                    price: 1699.00, stock: 2, active: true,
-                },
-                {
-                    id: 4, sku: 'AUD-001', name: 'Headset Studio Cancelamento de Ruído', category: 'Áudio',
-                    description: 'Drivers de 50mm calibrados para estúdio, cancelamento ativo de ruído híbrido, microfone boom destacável e almofadas em espuma viscoelástica.',
-                    price: 489.00, stock: 8, active: true,
-                },
-                {
-                    id: 5, sku: 'HW-001', name: 'SSD NVMe Gen4 1TB M.2', category: 'Hardware',
-                    description: 'Interface PCIe 4.0 x4 com leitura sequencial de até 7000 MB/s e gravação de 5500 MB/s. Ideal para sistemas operacionais e compilação rápida.',
-                    price: 429.90, stock: 0, active: true,
-                },
-                {
-                    id: 6, sku: 'MOB-001', name: 'Cadeira Ergonômica Mesh Pro', category: 'Mobiliário',
-                    description: 'Encosto em tela mesh respirável, suporte lombar dinâmico, braços 4D, pistão classe 4 e mecanismo relax com inclinação travável.',
-                    price: 1299.00, stock: 5, active: true,
-                },
-                {
-                    id: 7, sku: 'PER-003', name: 'Webcam Full HD 60fps com Microfone', category: 'Periféricos',
-                    description: 'Gravação 1080p a 60fps com autofoco rápido, correção automática de luz baixa, tampa física de privacidade e microfone estéreo.',
-                    price: 279.00, stock: 11, active: true,
-                },
-                {
-                    id: 8, sku: 'HW-002', name: 'Placa de Captura USB-C 4K (Descontinuada)', category: 'Hardware',
-                    description: 'Captura externa HDMI para USB-C com passthrough 4K60 HDR e baixa latência. Modelo fora de linha mantido para auditoria.',
-                    price: 599.00, stock: 3, active: false,
-                },
-            ],
-            coupons: [
-                { id: 1, code: 'BEMVINDO10', type: 'percentage', value: 10, min_order_value: 100, max_uses: null, used_count: 0, expires_at: null, active: true },
-                { id: 2, code: 'DESC50', type: 'fixed', value: 50, min_order_value: 250, max_uses: 10, used_count: 1, expires_at: '2027-12-31 23:59:59', active: true },
-                { id: 3, code: 'ESGOTADO20', type: 'percentage', value: 20, min_order_value: 150, max_uses: 3, used_count: 3, expires_at: null, active: true },
-                { id: 4, code: 'EXPIRADO15', type: 'percentage', value: 15, min_order_value: 50, max_uses: null, used_count: 0, expires_at: '2025-01-01 00:00:00', active: true },
-                { id: 5, code: 'INATIVO25', type: 'percentage', value: 25, min_order_value: 0, max_uses: null, used_count: 0, expires_at: null, active: false },
-            ],
-            orders: [
-                {
-                    id: 1,
-                    customer_name: 'Ana Carolina Souza',
-                    customer_email: 'ana.souza@example.com',
-                    coupon_code: 'DESC50',
-                    subtotal: 579.80,
-                    discount: 50.00,
-                    total: 529.80,
-                    status: 'confirmed',
-                    created_at: new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 19).replace('T', ' '),
-                    cancelled_at: null,
-                    items: [
-                        { product_id: 1, sku: 'PER-001', product_name: 'Teclado Mecânico RGB Switch Brown', quantity: 1, unit_price: 349.90, line_total: 349.90 },
-                        { product_id: 2, sku: 'PER-002', product_name: 'Mouse Wireless Ergonômico 16000 DPI', quantity: 1, unit_price: 229.90, line_total: 229.90 },
-                    ],
-                },
-                {
-                    id: 2,
-                    customer_name: 'Marcos Oliveira',
-                    customer_email: 'marcos.oliveira@example.com',
-                    coupon_code: null,
-                    subtotal: 489.00,
-                    discount: 0,
-                    total: 489.00,
-                    status: 'cancelled',
-                    created_at: new Date(Date.now() - 86400000).toISOString().slice(0, 19).replace('T', ' '),
-                    cancelled_at: new Date(Date.now() - 18 * 3600000).toISOString().slice(0, 19).replace('T', ' '),
-                    items: [
-                        { product_id: 4, sku: 'AUD-001', product_name: 'Headset Studio Cancelamento de Ruído', quantity: 1, unit_price: 489.00, line_total: 489.00 },
-                    ],
-                },
-            ],
-        };
-    }
 
     function readJsonStorage(key, fallback) {
         try {
@@ -126,36 +35,6 @@
         } catch {
             // Ignora indisponibilidade de storage
         }
-    }
-
-    // Permite alternar via query string (?preview=1 ou ?preview=0)
-    const initialParams = new URLSearchParams(window.location.search);
-    if (initialParams.get('preview') === '1') localStorage.setItem(STORAGE_KEYS.mode, 'mock');
-    if (initialParams.get('preview') === '0') localStorage.setItem(STORAGE_KEYS.mode, 'api');
-
-    let currentMode = localStorage.getItem(STORAGE_KEYS.mode) === 'mock' ? 'mock' : 'api';
-    let lastHealth = null;
-    const modeListeners = [];
-
-    function getMockDb() {
-        let db = readJsonStorage(STORAGE_KEYS.mockDb, null);
-        if (!db || !Array.isArray(db.products)) {
-            db = defaultMockDb();
-            writeJsonStorage(STORAGE_KEYS.mockDb, db);
-        }
-        return db;
-    }
-
-    function saveMockDb(db) {
-        writeJsonStorage(STORAGE_KEYS.mockDb, db);
-    }
-
-    function resetMockDb() {
-        writeJsonStorage(STORAGE_KEYS.mockDb, defaultMockDb());
-        setCart([]);
-        setCoupon(null);
-        showToast('Dados do Preview restaurados para o estado inicial.', 'info');
-        notifyModeChange();
     }
 
     function getCart() {
@@ -235,13 +114,12 @@
         setTimeout(() => toast.remove(), 4200);
     }
 
-    function showBanner(title, message, variant = 'info', showPreviewBtn = false) {
+    function showBanner(title, message, variant = 'info') {
         const banner = el('envBanner');
         if (!banner) return;
         banner.className = `banner banner-${variant}`;
         el('envBannerTitle').textContent = title;
         el('envBannerMessage').textContent = message;
-        el('envBannerAction').classList.toggle('hidden', !showPreviewBtn);
         banner.classList.remove('hidden');
     }
 
@@ -364,241 +242,13 @@
         container.innerHTML = `
             <div class="empty-state">
                 <strong>Endpoint ainda não implementado (HTTP 501)</strong>
-                <p>Você está no modo <strong>Sem Preview (API Real)</strong>. Implemente <code>${escapeHtml(endpoint)}</code> no back-end PHP.<br>${escapeHtml(hint || 'Consulte o contrato completo no README.md.')}</p>
-                <button type="button" class="btn btn-secondary btn-sm" data-switch-mock="1">Alternar para Com Preview (Demo)</button>
+                <p>Implemente <code>${escapeHtml(endpoint)}</code> no back-end PHP.<br>${escapeHtml(hint || 'Consulte o contrato completo no README.md.')}</p>
             </div>
         `;
-        container.querySelector('[data-switch-mock]')?.addEventListener('click', () => setMode('mock'));
-    }
-
-    function validateMockCoupon(db, rawCode, subtotal) {
-        const code = String(rawCode || '').trim().toUpperCase();
-        const coupon = db.coupons.find((c) => c.code === code);
-        if (!coupon) return { ok: false, status: 404, data: { valid: false, message: `Cupom "${code}" não encontrado.` } };
-        if (!coupon.active) return { ok: false, status: 422, data: { valid: false, message: 'Este cupom está inativo.' } };
-        if (coupon.expires_at && new Date(coupon.expires_at.replace(' ', 'T')) < new Date()) {
-            return { ok: false, status: 422, data: { valid: false, message: 'Este cupom está expirado.' } };
-        }
-        if (coupon.max_uses !== null && Number(coupon.used_count) >= Number(coupon.max_uses)) {
-            return { ok: false, status: 422, data: { valid: false, message: 'Este cupom atingiu o limite máximo de usos.' } };
-        }
-        if (subtotal < Number(coupon.min_order_value)) {
-            return { ok: false, status: 422, data: { valid: false, message: `Valor mínimo do pedido: ${money(coupon.min_order_value)}.` } };
-        }
-        const rawDiscount = coupon.type === 'percentage' ? subtotal * (Number(coupon.value) / 100) : Number(coupon.value);
-        const discount = Number(Math.min(subtotal, rawDiscount).toFixed(2));
-        return {
-            ok: true,
-            status: 200,
-            data: {
-                valid: true,
-                coupon: { id: coupon.id, code: coupon.code, type: coupon.type, value: Number(coupon.value) },
-                discount,
-                total: Number(Math.max(0, subtotal - discount).toFixed(2)),
-                message: `Cupom ${coupon.code} aplicado! Desconto de ${money(discount)}.`,
-            },
-        };
-    }
-
-    function handleMockRequest(method, url, body) {
-        const db = getMockDb();
-        const parsed = new URL(url, window.location.origin);
-        const path = parsed.pathname;
-
-        if (method === 'GET' && path === '/api/products') {
-            const search = (parsed.searchParams.get('search') || '').trim().toLowerCase();
-            const category = parsed.searchParams.get('category') || '';
-            const inStock = parsed.searchParams.get('in_stock') === '1';
-            const includeInactive = parsed.searchParams.get('include_inactive') === '1';
-            const sort = parsed.searchParams.get('sort') || 'newest';
-
-            let list = [...db.products];
-            if (!includeInactive) list = list.filter((p) => p.active);
-            if (search) list = list.filter((p) => p.name.toLowerCase().includes(search) || p.sku.toLowerCase().includes(search));
-            if (category) list = list.filter((p) => p.category === category);
-            if (inStock) list = list.filter((p) => Number(p.stock) > 0);
-
-            if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
-            else if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
-            else if (sort === 'name_asc') list.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
-            else list.sort((a, b) => b.id - a.id);
-
-            const categories = [...new Set(db.products.filter((p) => p.active).map((p) => p.category))].sort();
-            return { ok: true, status: 200, data: { data: list, categories } };
-        }
-
-        const prodShowMatch = path.match(/^\/api\/products\/(\d+)$/);
-        if (method === 'GET' && prodShowMatch) {
-            const prod = db.products.find((p) => p.id === Number(prodShowMatch[1]));
-            if (!prod) return { ok: false, status: 404, data: { message: 'Produto não encontrado.' } };
-            const sameCat = db.products.filter((p) => p.active && p.id !== prod.id && p.category === prod.category);
-            const others = db.products.filter((p) => p.active && p.id !== prod.id && p.category !== prod.category);
-            return { ok: true, status: 200, data: { data: prod, related: [...sameCat, ...others].slice(0, 4) } };
-        }
-
-        if (method === 'POST' && path === '/api/products') {
-            const sku = String(body.sku || '').trim().toUpperCase();
-            if (!sku || !body.name || !body.category || Number(body.price) <= 0 || Number(body.stock) < 0) {
-                return { ok: false, status: 422, data: { message: 'Preencha todos os campos corretamente.' } };
-            }
-            if (db.products.some((p) => p.sku === sku)) {
-                return { ok: false, status: 409, data: { message: `SKU ${sku} já está cadastrado.` } };
-            }
-            const created = {
-                id: db.nextProductId++,
-                sku,
-                name: String(body.name).trim(),
-                category: String(body.category).trim(),
-                description: String(body.description || '').trim() || null,
-                price: Number(body.price),
-                stock: Math.floor(Number(body.stock)),
-                active: true,
-            };
-            db.products.push(created);
-            saveMockDb(db);
-            return { ok: true, status: 201, data: { message: 'Produto cadastrado (preview).', data: created } };
-        }
-
-        const stockMatch = path.match(/^\/api\/products\/(\d+)\/stock$/);
-        if (method === 'PATCH' && stockMatch) {
-            const prod = db.products.find((p) => p.id === Number(stockMatch[1]));
-            if (!prod) return { ok: false, status: 404, data: { message: 'Produto não encontrado.' } };
-            const qty = Math.floor(Number(body.quantity));
-            if (qty <= 0 || !String(body.reason || '').trim()) {
-                return { ok: false, status: 422, data: { message: 'Quantidade deve ser > 0 e motivo é obrigatório.' } };
-            }
-            if (body.type === 'out' && prod.stock - qty < 0) {
-                return { ok: false, status: 409, data: { message: `Estoque insuficiente. Disponível: ${prod.stock}.` } };
-            }
-            prod.stock += body.type === 'in' ? qty : -qty;
-            saveMockDb(db);
-            return { ok: true, status: 200, data: { message: 'Estoque atualizado (preview).', data: prod } };
-        }
-
-        if (method === 'GET' && path === '/api/coupons') {
-            return { ok: true, status: 200, data: { data: db.coupons } };
-        }
-
-        if (method === 'POST' && path === '/api/coupons/validate') {
-            return validateMockCoupon(db, body.code, Number(body.subtotal || 0));
-        }
-
-        if (method === 'GET' && path === '/api/orders') {
-            const status = parsed.searchParams.get('status') || '';
-            const sorted = [...db.orders].sort((a, b) => b.id - a.id);
-            const filtered = status ? sorted.filter((o) => o.status === status) : sorted;
-            const confirmed = db.orders.filter((o) => o.status === 'confirmed');
-            const cancelled = db.orders.filter((o) => o.status === 'cancelled');
-            return {
-                ok: true,
-                status: 200,
-                data: {
-                    data: filtered,
-                    summary: {
-                        confirmed_count: confirmed.length,
-                        cancelled_count: cancelled.length,
-                        confirmed_revenue: confirmed.reduce((s, o) => s + Number(o.total), 0),
-                    },
-                },
-            };
-        }
-
-        const orderShowMatch = path.match(/^\/api\/orders\/(\d+)$/);
-        if (method === 'GET' && orderShowMatch) {
-            const order = db.orders.find((o) => o.id === Number(orderShowMatch[1]));
-            if (!order) return { ok: false, status: 404, data: { message: 'Pedido não encontrado.' } };
-            return { ok: true, status: 200, data: { data: order } };
-        }
-
-        if (method === 'POST' && path === '/api/orders') {
-            if (!body.customer_name || !body.customer_email || !Array.isArray(body.items) || body.items.length === 0) {
-                return { ok: false, status: 422, data: { message: 'Informe cliente e ao menos 1 item.' } };
-            }
-            let subtotal = 0;
-            const orderItems = [];
-            for (const reqItem of body.items) {
-                const prod = db.products.find((p) => p.id === Number(reqItem.product_id));
-                const qty = Math.floor(Number(reqItem.quantity));
-                if (!prod || !prod.active) return { ok: false, status: 422, data: { message: 'Produto inválido ou inativo.' } };
-                if (prod.stock < qty) return { ok: false, status: 409, data: { message: `Estoque insuficiente para ${prod.name}.` } };
-                const lineTotal = Number((prod.price * qty).toFixed(2));
-                subtotal += lineTotal;
-                orderItems.push({
-                    product_id: prod.id,
-                    sku: prod.sku,
-                    product_name: prod.name,
-                    quantity: qty,
-                    unit_price: prod.price,
-                    line_total: lineTotal,
-                });
-            }
-
-            let discount = 0;
-            let couponCode = null;
-            if (body.coupon_code && String(body.coupon_code).trim() !== '') {
-                const cRes = validateMockCoupon(db, body.coupon_code, subtotal);
-                if (!cRes.ok) return cRes;
-                discount = cRes.data.discount;
-                couponCode = cRes.data.coupon.code;
-                const couponObj = db.coupons.find((c) => c.code === couponCode);
-                if (couponObj) couponObj.used_count += 1;
-            }
-
-            for (const item of orderItems) {
-                const prod = db.products.find((p) => p.id === item.product_id);
-                if (prod) prod.stock -= item.quantity;
-            }
-
-            const total = Number(Math.max(0, subtotal - discount).toFixed(2));
-            const newOrder = {
-                id: db.nextOrderId++,
-                customer_name: String(body.customer_name).trim(),
-                customer_email: String(body.customer_email).trim(),
-                coupon_code: couponCode,
-                subtotal: Number(subtotal.toFixed(2)),
-                discount,
-                total,
-                status: 'confirmed',
-                created_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
-                cancelled_at: null,
-                items: orderItems,
-            };
-            db.orders.push(newOrder);
-            saveMockDb(db);
-            return { ok: true, status: 201, data: { message: `Pedido #${newOrder.id} confirmado (preview)!`, data: newOrder } };
-        }
-
-        const cancelMatch = path.match(/^\/api\/orders\/(\d+)\/cancel$/);
-        if (method === 'POST' && cancelMatch) {
-            const order = db.orders.find((o) => o.id === Number(cancelMatch[1]));
-            if (!order) return { ok: false, status: 404, data: { message: 'Pedido não encontrado.' } };
-            if (order.status === 'cancelled') return { ok: false, status: 409, data: { message: 'Este pedido já foi cancelado.' } };
-            order.status = 'cancelled';
-            order.cancelled_at = new Date().toISOString().slice(0, 19).replace('T', ' ');
-            for (const item of order.items) {
-                const prod = db.products.find((p) => p.id === item.product_id);
-                if (prod) prod.stock += item.quantity;
-            }
-            if (order.coupon_code) {
-                const c = db.coupons.find((cp) => cp.code === order.coupon_code);
-                if (c && c.used_count > 0) c.used_count -= 1;
-            }
-            saveMockDb(db);
-            return { ok: true, status: 200, data: { message: `Pedido #${order.id} cancelado e estoque estornado (preview).`, data: order } };
-        }
-
-        return { ok: false, status: 404, data: { message: 'Rota preview não encontrada.' } };
     }
 
     async function apiRequest(method, url, body = null) {
         const started = performance.now();
-        if (currentMode === 'mock') {
-            const result = handleMockRequest(method, url, body);
-            const elapsed = Math.max(1, Math.round(performance.now() - started));
-            updateHttpBar(method, `[PREVIEW] ${url}`, result.status, elapsed);
-            return result;
-        }
-
         const options = { method, headers: { Accept: 'application/json' } };
         if (body !== null) {
             options.headers['Content-Type'] = 'application/json';
@@ -618,37 +268,6 @@
         }
     }
 
-    function syncModeUi() {
-        document.querySelectorAll('.mode-btn').forEach((btn) => {
-            btn.classList.toggle('active', btn.dataset.mode === currentMode);
-        });
-        el('resetPreviewBtn')?.classList.toggle('hidden', currentMode !== 'mock');
-
-        if (currentMode === 'mock') {
-            showBanner(
-                'Modo Com Preview (Demo):',
-                'Navegando com dados simulados salvos no navegador. Suas compras, produtos e cancelamentos persistem entre as páginas.',
-                'info',
-                false
-            );
-        } else if (lastHealth && lastHealth.status !== 'ok') {
-            showBanner('Banco de dados pendente:', lastHealth.message, 'warning', true);
-        } else {
-            hideBanner();
-        }
-    }
-
-    function notifyModeChange() {
-        modeListeners.forEach((fn) => fn(currentMode));
-    }
-
-    function setMode(mode) {
-        currentMode = mode === 'mock' ? 'mock' : 'api';
-        localStorage.setItem(STORAGE_KEYS.mode, currentMode);
-        syncModeUi();
-        notifyModeChange();
-    }
-
     async function checkHealth() {
         const badge = el('healthBadge');
         const text = el('healthBadgeText');
@@ -664,28 +283,21 @@
             return;
         }
 
-        lastHealth = res.data;
         if (res.data.status === 'ok') {
             badge.className = 'status-pill status-ok';
             text.textContent = 'Slim 4 · MySQL OK';
+            hideBanner();
         } else {
             badge.className = 'status-pill status-warn';
             text.textContent = 'MySQL pendente';
+            showBanner('Banco de dados pendente:', res.data.message, 'warning');
         }
-        syncModeUi();
     }
 
     function initChrome() {
         updateCartBadge();
-        syncModeUi();
         checkHealth();
-
         el('healthBadge')?.addEventListener('click', checkHealth);
-        el('envBannerAction')?.addEventListener('click', () => setMode('mock'));
-        el('resetPreviewBtn')?.addEventListener('click', resetMockDb);
-        document.querySelectorAll('.mode-btn').forEach((btn) => {
-            btn.addEventListener('click', () => setMode(btn.dataset.mode));
-        });
     }
 
     window.NexStore = {
@@ -701,9 +313,6 @@
         showToast,
         apiRequest,
         renderNotImplemented,
-        getMode: () => currentMode,
-        setMode,
-        onModeChange: (fn) => modeListeners.push(fn),
         getCart,
         setCart,
         addToCart,
