@@ -1,18 +1,28 @@
-# NexStore — Desafio Técnico PHP Pleno
+# NexStore — Desafio Técnico PHP Pleno (Slim 4 + Multipáginas)
 
-Bem-vindo ao desafio **NexStore**! Este repositório já entrega o **front-end completo**, os **arquivos de configuração**, o **Composer (PSR-4)**, o **schema/seeds MySQL** e uma **infraestrutura HTTP enxuta** para que você foque no que importa: **implementar a API REST, as regras de negócio e o controle transacional de estoque em PHP puro com PDO**.
+Bem-vindo ao desafio **NexStore**! Este repositório entrega um **mini e-commerce multipáginas completo** usando **Slim Framework 4 (`slim/slim` + `slim/psr7`)**, **Composer (PSR-4)**, **MySQL via PDO** e um front-end que funciona tanto **Sem Preview (API Real)** quanto **Com Preview (Demo persistido no navegador)**.
+
+Seu objetivo é **implementar os 9 endpoints REST restantes** (o `GET /api/health` e todas as 8 páginas web já estão prontas).
 
 ---
 
-## 🎯 Objetivo do Desafio
+## 🌐 Páginas do Mini E-commerce
 
-Construir os **8 endpoints da API** de um mini e-commerce com:
-- Gestão de catálogo e estoque (com histórico auditável em `stock_movements`).
-- Validação completa de cupons de desconto (percentual e fixo, expiração, limite de uso, valor mínimo e status).
-- Criação e cancelamento **atômico/transacional** de pedidos com bloqueio de concorrência (`SELECT ... FOR UPDATE`).
+| Rota | Área | Descrição |
+| --- | --- | --- |
+| `/` | Loja | **Vitrine** com hero promocional, busca, categoria, ordenação e filtro de estoque |
+| `/produtos/{id}` | Loja | **Detalhes do produto** com descrição, estoque, quantidade, comprar agora e relacionados |
+| `/carrinho` | Loja | **Carrinho de compras** com ajuste de quantidades e validação de cupom |
+| `/checkout` | Loja | **Finalização de pedido** com resumo e envio transacional (`POST /api/orders`) |
+| `/pedidos` | Loja | **Histórico de pedidos** com KPIs, filtros e cancelamento com estorno |
+| `/pedidos/{id}` | Loja | **Comprovante do pedido** com tabela de itens, cupom, datas e cancelamento |
+| `/admin/produtos` | Admin | **Gestão de produtos e estoque** com modais de cadastro e movimentação |
+| `/admin/cupons` | Admin | **Cupons de desconto** com status e atalho para testar no carrinho |
 
-> [!TIP]
-> O front-end possui um seletor **API Real / Preview Visual** no topo direito. Use **Preview Visual** para ver exatamente como a interface se comporta com dados simulados antes de implementar seus endpoints!
+### Sem Preview vs. Com Preview
+No topo direito (e no rodapé) você pode alternar livremente entre:
+- **Sem Preview (`?preview=0`):** consome diretamente os endpoints PHP/MySQL em `/api/*`. Endpoints ainda não implementados retornam `HTTP 501`.
+- **Com Preview (`?preview=1`):** simula todos os 10 endpoints no navegador usando `localStorage`, permitindo navegar por todas as páginas, comprar, aplicar cupons, criar produtos, ajustar estoque e cancelar pedidos com persistência. Use o botão **Resetar Preview** para voltar aos dados iniciais.
 
 ---
 
@@ -21,41 +31,43 @@ Construir os **8 endpoints da API** de um mini e-commerce com:
 ```text
 desafio/
 ├── bootstrap/
-│   └── app.php                  # Autoload Composer, .env (phpdotenv) e timezone
+│   └── app.php                   # Autoload Composer, .env (phpdotenv) e timezone
 ├── config/
-│   ├── app.php                  # Nome da app, debug, timezone, limite de estoque baixo
-│   ├── database.php             # Configuração PDO MySQL via .env
-│   └── routes.php               # Registro das rotas /api/*
+│   ├── app.php                   # Nome da app, debug, timezone, limite de estoque baixo
+│   ├── database.php              # Configuração PDO MySQL via .env
+│   └── routes.php                # Rotas Web e grupo /api/* no Slim 4
 ├── database/
-│   ├── schema.sql               # DDL MySQL (5 tabelas InnoDB)
-│   ├── seeds.sql                # Dados iniciais (8 produtos, 5 cupons, 2 pedidos)
-│   └── setup.php                # Cria banco, schema e aplica seeds (--fresh recria tudo)
+│   ├── schema.sql                # DDL MySQL (5 tabelas InnoDB)
+│   ├── seeds.sql                 # Dados iniciais (8 produtos c/ descrição, 5 cupons, 2 pedidos)
+│   └── setup.php                 # Cria banco, schema e aplica seeds (--fresh recria tudo)
 ├── public/
-│   ├── assets/css/styles.css    # Estilo completo do front-end
-│   ├── assets/js/app.js         # Lógica do front-end + modo Preview Visual
-│   ├── .htaccess                # Rewrite para Apache
-│   ├── index.php                # Front Controller
-│   └── router.php               # Router para o servidor embutido do PHP
+│   ├── assets/css/styles.css     # Estilo completo do e-commerce multipáginas
+│   ├── assets/js/store.js        # Estado compartilhado, carrinho, Preview (localStorage) e HTTP inspector
+│   ├── assets/js/pages.js        # Lógica específica de cada uma das 8 páginas
+│   ├── .htaccess                 # Rewrite para Apache
+│   ├── index.php                 # Bootstrap do Slim 4 (middlewares + error handler JSON/HTML)
+│   └── router.php                # Router para o servidor embutido do PHP
 ├── scripts/
-│   └── check_env.php            # Diagnóstico do ambiente (composer check)
+│   └── check_env.php             # Diagnóstico do ambiente (composer check)
 ├── src/
 │   ├── Controllers/
-│   │   ├── HealthController.php # ✅ JÁ IMPLEMENTADO (exemplo de referência)
-│   │   ├── ProductController.php# 🛠️ TODO: implementar
-│   │   ├── CouponController.php # 🛠️ TODO: implementar
-│   │   └── OrderController.php  # 🛠️ TODO: implementar
+│   │   ├── PageController.php    # ✅ JÁ IMPLEMENTADO (8 páginas web)
+│   │   ├── HealthController.php  # ✅ JÁ IMPLEMENTADO (GET /api/health)
+│   │   ├── ProductController.php # 🛠️ TODO: implementar (4 endpoints)
+│   │   ├── CouponController.php  # 🛠️ TODO: implementar (2 endpoints)
+│   │   └── OrderController.php   # 🛠️ TODO: implementar (4 endpoints)
 │   ├── Core/
-│   │   ├── Database.php         # Conexão PDO singleton
-│   │   ├── Request.php          # Abstração da requisição HTTP/JSON
-│   │   ├── Response.php         # Resposta JSON padronizada (+ 501 stub)
-│   │   └── Router.php           # Roteador com params dinâmicos e catch global
-│   ├── Exceptions/              # Sugestão: exceções de domínio
-│   ├── Repositories/            # Sugestão: camada de acesso a dados (PDO)
-│   └── Services/                # Sugestão: regras de negócio e transações
+│   │   ├── Database.php          # Conexão PDO singleton
+│   │   ├── JsonResponder.php     # Helper PSR-7 para respostas JSON e 501 stub
+│   │   └── View.php              # Renderizador PHP com layout compartilhado
+│   ├── Exceptions/               # Sugestão: exceções de domínio
+│   ├── Repositories/             # Sugestão: camada de acesso a dados (PDO)
+│   └── Services/                 # Sugestão: regras de negócio e transações
 ├── views/
-│   └── home.php                 # Interface web completa (4 abas + modais)
-├── .env.example                 # Modelo de variáveis de ambiente
-├── composer.json                # PSR-4, dependências e scripts
+│   ├── layouts/base.php          # Header, navbar, toggle preview, HTTP bar e footer
+│   └── pages/                    # home, product_detail, cart, checkout, orders, order_detail, admin_*, not_found
+├── .env.example
+├── composer.json
 └── README.md
 ```
 
@@ -67,20 +79,17 @@ desafio/
 2. **Composer** instalado.
 3. **MySQL 8+** em execução localmente.
 
-### Passo a passo
-
 ```bash
-# 1. Instale as dependências (se ainda não instalou)
+# 1. Instale as dependências (Slim 4, slim/psr7, phpdotenv)
 composer install
 
 # 2. Configure suas credenciais do MySQL no arquivo .env
 #    Ajuste DB_USERNAME e DB_PASSWORD conforme seu servidor local
-#    (se .env não existir, copie de .env.example)
 
 # 3. Crie o banco, tabelas e dados iniciais (seeds)
 composer db:setup
 
-# (Opcional) Para resetar e recriar tudo do zero:
+# (Opcional) Para resetar e recriar tudo do zero (inclui coluna description):
 composer db:fresh
 
 # 4. Rode o diagnóstico do ambiente
@@ -94,32 +103,29 @@ Acesse **`http://localhost:8000`** no navegador.
 
 ---
 
-## 🗄️ Modelo de Banco de Dados (MySQL)
+## 🧭 Exemplo de Controller com Slim 4 (PSR-7)
 
-| Tabela | Descrição |
-| --- | --- |
-| `products` | Catálogo de produtos (`sku` único, `price`, `stock`, `active`) |
-| `coupons` | Regras de desconto (`code` único, `type`, `value`, `min_order_value`, `max_uses`, `used_count`, `expires_at`, `active`) |
-| `orders` | Cabeçalho do pedido (`customer_name`, `customer_email`, `coupon_id`, `subtotal`, `discount`, `total`, `status`, `cancelled_at`) |
-| `order_items` | Itens comprados no pedido (`unit_price` congelado no momento da compra e `line_total`) |
-| `stock_movements` | Auditoria de movimentações (`in`, `out`, `reversal`, `order_id`, `reason`) |
+As rotas já estão registradas em [config/routes.php](file:///d:/FELIPE/Projetos/PHP/desafio/config/routes.php) e o `addBodyParsingMiddleware()` já faz o parse automático de JSON:
 
-### Cupons já cadastrados no seed para testar todas as regras
+```php
+public function store(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+{
+    $body = (array) ($request->getParsedBody() ?? []);
+    $query = $request->getQueryParams(); // em rotas GET
 
-| Código | Regra | Resultado esperado |
-| --- | --- | --- |
-| `BEMVINDO10` | 10% OFF, mínimo R$ 100,00 | Válido se subtotal ≥ R$ 100 |
-| `DESC50` | R$ 50,00 OFF, mínimo R$ 250,00, expira em 2027 | Válido se subtotal ≥ R$ 250 |
-| `ESGOTADO20` | 20% OFF, `used_count = 3`, `max_uses = 3` | Erro `422` (limite atingido) |
-| `EXPIRADO15` | 15% OFF, `expires_at = 2025-01-01` | Erro `422` (cupom expirado) |
-| `INATIVO25` | 25% OFF, `active = 0` | Erro `422` (cupom inativo) |
+    return JsonResponder::json($response, [
+        'message' => 'Criado com sucesso!',
+        'data' => $created,
+    ], 201);
+}
+```
 
 ---
 
-## 📡 Contratos da API
+## 📡 Contratos da API (10 endpoints)
 
 ### Referência já pronta
-- **`GET /api/health`** — retorna status da API, versão do PHP e diagnóstico do MySQL.
+- **`GET /api/health`** — retorna status da API, framework (`Slim 4`), versão do PHP e diagnóstico do MySQL.
 
 ---
 
@@ -129,8 +135,9 @@ Acesse **`http://localhost:8000`** no navegador.
 Query params opcionais:
 - `search`: busca parcial por `name` ou `sku`
 - `category`: filtro exato por `category`
-- `in_stock`: `1` / `true` para retornar apenas `stock > 0`
-- `include_inactive`: `1` / `true` para incluir `active = 0`
+- `in_stock`: `1` / `true` para listar apenas `stock > 0`
+- `include_inactive`: `1` / `true` para incluir `active = 0` (usado em `/admin/produtos`)
+- `sort`: `newest` | `price_asc` | `price_desc` | `name_asc`
 
 **Resposta `200 OK`:**
 ```json
@@ -141,12 +148,24 @@ Query params opcionais:
       "sku": "PER-001",
       "name": "Teclado Mecânico RGB Switch Brown",
       "category": "Periféricos",
+      "description": "Layout ABNT2...",
       "price": 349.9,
       "stock": 14,
       "active": true
     }
   ],
   "categories": ["Hardware", "Mobiliário", "Monitores", "Periféricos", "Áudio"]
+}
+```
+
+#### `GET /api/products/{id}`
+Usado pela página `/produtos/{id}`. Retornar `404` se não existir.
+
+**Resposta `200 OK`:**
+```json
+{
+  "data": { "id": 1, "sku": "PER-001", "name": "...", "category": "...", "description": "...", "price": 349.9, "stock": 14, "active": true },
+  "related": [ { "id": 2, "sku": "PER-002", "...": "..." } ]
 }
 ```
 
@@ -157,27 +176,24 @@ Query params opcionais:
   "sku": "PER-010",
   "name": "Mousepad Speed XL",
   "category": "Periféricos",
+  "description": "Base emborrachada antiderrapante...",
   "price": 89.9,
   "stock": 10
 }
 ```
 - Validar campos obrigatórios, `price > 0`, `stock >= 0` (`422`).
 - Verificar unicidade de `sku` (`409` se duplicado).
-- Se `stock > 0`, gravar movimentação inicial (`type = 'in'`) em `stock_movements` **dentro da mesma transação**.
+- Se `stock > 0`, gravar movimentação inicial (`type = 'in'`) em `stock_movements` **na mesma transação**.
 - Retornar **`201 Created`** com `{ "message": "...", "data": { ...produto } }`.
 
 #### `PATCH /api/products/{id}/stock`
 **Body JSON:**
 ```json
-{
-  "type": "in",
-  "quantity": 5,
-  "reason": "Reposição de fornecedor"
-}
+{ "type": "in", "quantity": 5, "reason": "Reposição de fornecedor" }
 ```
 - Produto deve existir (`404`).
-- `type` deve ser `"in"` ou `"out"`, `quantity` inteiro `> 0`, `reason` obrigatório (`422`).
-- Em transação com `SELECT ... FOR UPDATE`, impedir que o estoque fique negativo em saídas (`409`).
+- `type` em `["in", "out"]`, `quantity` inteiro `> 0`, `reason` obrigatório (`422`).
+- Em transação com `SELECT ... FOR UPDATE`, impedir estoque negativo em saídas (`409`).
 - Atualizar `products.stock` e registrar em `stock_movements`.
 - Retornar **`200 OK`** com `{ "message": "...", "data": { ...produto atualizado } }`.
 
@@ -186,40 +202,20 @@ Query params opcionais:
 ### 2. Cupons (`CouponController`)
 
 #### `GET /api/coupons`
-**Resposta `200 OK`:**
-```json
-{
-  "data": [
-    {
-      "id": 1,
-      "code": "BEMVINDO10",
-      "type": "percentage",
-      "value": 10.0,
-      "min_order_value": 100.0,
-      "max_uses": null,
-      "used_count": 0,
-      "expires_at": null,
-      "active": true
-    }
-  ]
-}
-```
+Retorna `{ "data": [ ...cupons ] }` para a página `/admin/cupons`.
+
+| Código no seed | Regra | Resultado esperado |
+| --- | --- | --- |
+| `BEMVINDO10` | 10% OFF, mínimo R$ 100,00 | Válido se subtotal ≥ R$ 100 |
+| `DESC50` | R$ 50,00 OFF, mínimo R$ 250,00, expira em 2027 | Válido se subtotal ≥ R$ 250 |
+| `ESGOTADO20` | 20% OFF, `used_count = 3`, `max_uses = 3` | Erro `422` (limite atingido) |
+| `EXPIRADO15` | 15% OFF, `expires_at = 2025-01-01` | Erro `422` (cupom expirado) |
+| `INATIVO25` | 25% OFF, `active = 0` | Erro `422` (cupom inativo) |
 
 #### `POST /api/coupons/validate`
-**Body JSON:**
-```json
-{
-  "code": "BEMVINDO10",
-  "subtotal": 350.0
-}
-```
-Regras obrigatórias:
-1. Buscar `code` com `trim` e case-insensitive (`404` se não existir).
-2. `active = 1` (`422` se inativo).
-3. `expires_at IS NULL` ou `expires_at > NOW()` (`422` se expirado).
-4. `max_uses IS NULL` ou `used_count < max_uses` (`422` se esgotado).
-5. `subtotal >= min_order_value` (`422` se abaixo do mínimo).
-6. Calcular desconto (`percentage` ou `fixed`), **nunca excedendo o `subtotal`**.
+**Body JSON:** `{ "code": "BEMVINDO10", "subtotal": 350.0 }`
+
+Validar: existência (`404`), `active = 1`, expiração, limite de usos e `subtotal >= min_order_value` (`422`). Nunca permitir desconto maior que o `subtotal`.
 
 **Resposta `200 OK`:**
 ```json
@@ -238,41 +234,10 @@ Regras obrigatórias:
 
 #### `GET /api/orders`
 Query param opcional: `status=confirmed|cancelled`.
+Retorna `{ "data": [ ...pedidos com items e coupon_code ], "summary": { "confirmed_count": 1, "cancelled_count": 1, "confirmed_revenue": 529.8 } }`.
 
-**Resposta `200 OK`:**
-```json
-{
-  "data": [
-    {
-      "id": 1,
-      "customer_name": "Ana Carolina Souza",
-      "customer_email": "ana.souza@example.com",
-      "coupon_code": "DESC50",
-      "subtotal": 579.8,
-      "discount": 50.0,
-      "total": 529.8,
-      "status": "confirmed",
-      "created_at": "2026-12-17 10:00:00",
-      "cancelled_at": null,
-      "items": [
-        {
-          "product_id": 1,
-          "sku": "PER-001",
-          "product_name": "Teclado Mecânico RGB Switch Brown",
-          "quantity": 1,
-          "unit_price": 349.9,
-          "line_total": 349.9
-        }
-      ]
-    }
-  ],
-  "summary": {
-    "confirmed_count": 1,
-    "cancelled_count": 1,
-    "confirmed_revenue": 529.8
-  }
-}
-```
+#### `GET /api/orders/{id}`
+Usado pela página `/pedidos/{id}`. Retornar `404` se não existir, ou **`200 OK`** com `{ "data": { ...pedido completo com items } }`.
 
 #### `POST /api/orders`
 **Body JSON:**
@@ -281,50 +246,41 @@ Query param opcional: `status=confirmed|cancelled`.
   "customer_name": "João Silva",
   "customer_email": "joao@example.com",
   "coupon_code": "BEMVINDO10",
-  "items": [
-    { "product_id": 1, "quantity": 2 }
-  ]
+  "items": [{ "product_id": 1, "quantity": 2 }]
 }
 ```
-Regras obrigatórias (tudo em **uma única transação PDO**):
-- Validar nome, e-mail válido e lista não vazia de itens com `quantity > 0`.
-- Consolidar itens caso o mesmo `product_id` venha repetido no payload.
-- **Nunca confiar em preço/desconto/total enviados pelo cliente** — recalcular tudo no servidor.
-- Buscar os produtos com **`SELECT ... FOR UPDATE`** ordenados por `id` (evita deadlocks).
-- Garantir que cada produto existe, está ativo e possui estoque suficiente (`409` / `422` + `rollBack`).
-- Se houver `coupon_code`, revalidar dentro da transação com `FOR UPDATE` e incrementar `used_count`.
-- Inserir em `orders`, `order_items`, atualizar `products.stock` e registrar saídas em `stock_movements` (`type = 'out'`).
+Regras obrigatórias (em **transação PDO única**):
+- Validar nome, e-mail válido e lista não vazia de itens com `quantity > 0` (consolidar `product_id` repetido).
+- Recalcular preços, desconto e total no servidor (nunca confiar no cliente).
+- Buscar produtos com `SELECT ... FOR UPDATE` ordenados por `id` (evita deadlocks).
+- Validar existência, `active = 1` e estoque suficiente (`409` / `422` + `rollBack`).
+- Revalidar cupom dentro da transação com `FOR UPDATE` e incrementar `used_count`.
+- Inserir em `orders`, `order_items`, atualizar `products.stock` e gravar `stock_movements` (`type = 'out'`).
 - Retornar **`201 Created`** com `{ "message": "...", "data": { ...pedido completo } }`.
 
 #### `POST /api/orders/{id}/cancel`
 Regras obrigatórias (em **transação PDO**):
 - Buscar pedido com `FOR UPDATE` (`404` se não existir).
-- Se já estiver `cancelled`, retornar **`409 Conflict`** (não estornar estoque duas vezes!).
+- Se já estiver `cancelled`, retornar **`409 Conflict`** (evitar duplo estorno!).
 - Atualizar `status = 'cancelled'` e `cancelled_at = NOW()`.
-- Devolver a quantidade de cada item ao `products.stock` e registrar em `stock_movements` (`type = 'reversal'`).
-- *Diferencial:* se o pedido usou cupom, decrementar `coupons.used_count` (sem deixar ficar `< 0`).
+- Devolver cada item ao `products.stock` e registrar `stock_movements` (`type = 'reversal'`).
+- *Diferencial:* decrementar `coupons.used_count` (mínimo 0) se o pedido usou cupom.
 - Retornar **`200 OK`** com `{ "message": "...", "data": { ...pedido atualizado } }`.
 
 ---
 
-## 🏆 Critérios de Avaliação (Nível Pleno)
-
-- **Arquitetura & Organização:** separação clara em `Controllers`, `Services`, `Repositories` e `Exceptions` usando namespaces PSR-4 (`App\...`).
-- **Segurança:** 100% das queries usando Prepared Statements (zero concatenação de input do usuário), validação de payload no servidor e proteção contra manipulação de preço.
-- **Integridade & Concorrência:** uso correto de `beginTransaction()`, `commit()`, `rollBack()` e `SELECT ... FOR UPDATE`.
-- **Qualidade HTTP:** status codes semânticos (`200`, `201`, `404`, `405`, `409`, `422`, `500`) e mensagens claras em JSON.
-- **Clean Code:** tipagem estrita (`declare(strict_types=1)`), métodos pequenos e coesos.
-
 ## ✅ Checklist Final
 
-- [ ] `composer db:setup` executa sem erros
-- [ ] `GET /api/products` com filtros `search`, `category`, `in_stock` e `include_inactive`
-- [ ] `POST /api/products` com SKU único e registro inicial em `stock_movements`
-- [ ] `PATCH /api/products/{id}/stock` impedindo estoque negativo
+- [ ] `composer db:fresh` executa sem erros (com a coluna `description`)
+- [ ] `GET /api/products` com `search`, `category`, `in_stock`, `include_inactive` e `sort`
+- [ ] `GET /api/products/{id}` retornando produto + até 4 relacionados (`404` se ausente)
+- [ ] `POST /api/products` com SKU único (`409`) e entrada inicial em `stock_movements`
+- [ ] `PATCH /api/products/{id}/stock` impedindo estoque negativo com `FOR UPDATE`
 - [ ] `GET /api/coupons` e `POST /api/coupons/validate` cobrindo os 5 cenários do seed
-- [ ] `GET /api/orders` com itens e `summary` atualizado
+- [ ] `GET /api/orders` com itens e `summary`
+- [ ] `GET /api/orders/{id}` com comprovante completo (`404` se ausente)
 - [ ] `POST /api/orders` transacional com `FOR UPDATE` e recálculo no servidor
-- [ ] `POST /api/orders/{id}/cancel` idempotente (bloqueia duplo cancelamento) com estorno de estoque
-- [ ] (Bônus) Testes automatizados com PHPUnit cobrindo as regras de negócio
+- [ ] `POST /api/orders/{id}/cancel` idempotente com estorno de estoque
+- [ ] (Bônus) Testes automatizados com PHPUnit
 
 Bom desafio! 🚀
