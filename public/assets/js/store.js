@@ -107,8 +107,14 @@
     function showToast(message, type = 'info') {
         const container = el('toastContainer');
         if (!container) return;
+        const borderColors = {
+            success: 'border-l-emerald-400',
+            warning: 'border-l-amber-400',
+            error: 'border-l-red-400',
+            info: 'border-l-light-on-primary-container',
+        };
         const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
+        toast.className = `toast-enter rounded-md border-l-4 ${borderColors[type] || borderColors.info} bg-light-on-surface px-4 py-3 text-label-sm font-medium text-white shadow-xl`;
         toast.textContent = message;
         container.appendChild(toast);
         setTimeout(() => toast.remove(), 4200);
@@ -117,14 +123,19 @@
     function showBanner(title, message, variant = 'info') {
         const banner = el('envBanner');
         if (!banner) return;
-        banner.className = `banner banner-${variant}`;
+        const variants = {
+            info: 'border-light-outline-variant bg-light-surface-container-low text-light-on-surface',
+            warning: 'border-amber-300 bg-warning-container text-on-warning-container',
+            error: 'border-light-error bg-light-error-container text-light-on-error-container',
+        };
+        banner.className = `flex flex-wrap items-center justify-between gap-gutter-md rounded-md border px-4 py-3 text-body-md ${variants[variant] || variants.info}`;
         el('envBannerTitle').textContent = title;
         el('envBannerMessage').textContent = message;
-        banner.classList.remove('hidden');
     }
 
     function hideBanner() {
-        el('envBanner')?.classList.add('hidden');
+        const banner = el('envBanner');
+        if (banner) banner.className = 'hidden';
     }
 
     function updateHttpBar(method, url, status, ms) {
@@ -133,49 +144,12 @@
         el('httpUrl').textContent = url;
         const statusEl = el('httpStatus');
         statusEl.textContent = String(status);
-        statusEl.className = 'http-status';
-        if (status >= 200 && status < 300) statusEl.classList.add('s-2xx');
-        else if (status >= 400 && status < 500) statusEl.classList.add('s-4xx');
-        else if (status >= 500) statusEl.classList.add('s-5xx');
+        let badgeTone = 'bg-light-surface-container text-light-on-surface-variant';
+        if (status >= 200 && status < 300) badgeTone = 'bg-success-container text-on-success-container';
+        else if (status >= 400 && status < 500) badgeTone = 'bg-warning-container text-on-warning-container';
+        else if (status >= 500) badgeTone = 'bg-light-error-container text-light-on-error-container';
+        statusEl.className = `rounded-full px-2.5 py-0.5 font-mono font-semibold ${badgeTone}`;
         el('httpTime').textContent = `${ms} ms`;
-    }
-
-    function categoryVisual(category) {
-        const key = String(category || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        if (key.includes('perif')) {
-            return {
-                cls: 'cover-perifericos',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
-            };
-        }
-        if (key.includes('monitor')) {
-            return {
-                cls: 'cover-monitores',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
-            };
-        }
-        if (key.includes('audio')) {
-            return {
-                cls: 'cover-audio',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg>',
-            };
-        }
-        if (key.includes('hard')) {
-            return {
-                cls: 'cover-hardware',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
-            };
-        }
-        if (key.includes('mobil')) {
-            return {
-                cls: 'cover-mobiliario',
-                svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6"/><path d="M5 11h14a2 2 0 0 1 2 2v2H3v-2a2 2 0 0 1 2-2Z"/><path d="M12 15v6M8 21h8"/></svg>',
-            };
-        }
-        return {
-            cls: 'cover-default',
-            svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>',
-        };
     }
 
     const SKU_IMAGE_MAP = {
@@ -226,25 +200,32 @@
 
     function stockBadge(stock) {
         const s = Number(stock || 0);
-        if (s === 0) return '<span class="badge badge-danger">Esgotado</span>';
-        if (s <= lowStockThreshold) return `<span class="badge badge-warn">Últimas ${s} un.</span>`;
-        return `<span class="badge badge-ok">${s} em estoque</span>`;
+        if (s === 0) return '<span class="inline-flex items-center rounded-full bg-light-error-container px-3 py-0.5 font-label text-label-sm font-semibold text-light-on-error-container">Esgotado</span>';
+        if (s <= lowStockThreshold) return `<span class="inline-flex items-center rounded-full bg-warning-container px-3 py-0.5 font-label text-label-sm font-semibold text-on-warning-container">Últimas ${s} un.</span>`;
+        return `<span class="inline-flex items-center rounded-full bg-success-container px-3 py-0.5 font-label text-label-sm font-semibold text-on-success-container">${s} em estoque</span>`;
     }
 
     function stockInlineText(stock) {
         const s = Number(stock || 0);
-        if (s === 0) return '<span class="stock-text-out">Esgotado</span>';
-        if (s <= lowStockThreshold) return `<span class="stock-text-warn">Restam ${s} un.</span>`;
-        return `<span class="stock-text-ok">${s} em estoque</span>`;
+        if (s === 0) return '<span class="font-label text-label-sm font-semibold text-light-error">Esgotado</span>';
+        if (s <= lowStockThreshold) return `<span class="font-label text-label-sm font-semibold text-warning">Restam ${s} un.</span>`;
+        return `<span class="font-label text-label-sm font-semibold text-success">${s} em estoque</span>`;
+    }
+
+    function emptyBoxHtml(title, bodyHtml) {
+        return `
+            <div class="col-span-full rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low p-8 text-center text-light-on-surface-variant">
+                <strong class="mb-1.5 block font-headline text-title-md text-light-on-surface">${title}</strong>
+                <div class="text-body-md leading-relaxed">${bodyHtml}</div>
+            </div>
+        `;
     }
 
     function renderNotImplemented(container, endpoint, hint) {
-        container.innerHTML = `
-            <div class="empty-state">
-                <strong>Endpoint ainda não implementado (HTTP 501)</strong>
-                <p>Implemente <code>${escapeHtml(endpoint)}</code> no back-end PHP.<br>${escapeHtml(hint || 'Consulte o contrato completo no README.md.')}</p>
-            </div>
-        `;
+        container.innerHTML = emptyBoxHtml(
+            'Endpoint ainda não implementado (HTTP 501)',
+            `Implemente <code>${escapeHtml(endpoint)}</code> no back-end PHP.<br>${escapeHtml(hint || 'Consulte o contrato completo no README.md.')}`
+        );
     }
 
     async function apiRequest(method, url, body = null) {
@@ -269,26 +250,26 @@
     }
 
     async function checkHealth() {
-        const badge = el('healthBadge');
+        const dot = el('healthBadgeDot');
         const text = el('healthBadgeText');
-        if (!badge || !text) return;
+        if (!dot || !text) return;
 
         const res = await fetch('/api/health', { headers: { Accept: 'application/json' } })
             .then(async (r) => ({ ok: r.ok, data: await r.json() }))
             .catch(() => ({ ok: false, data: null }));
 
         if (!res.ok || !res.data) {
-            badge.className = 'status-pill status-err';
+            dot.className = 'h-2 w-2 rounded-full bg-light-error';
             text.textContent = 'API offline';
             return;
         }
 
         if (res.data.status === 'ok') {
-            badge.className = 'status-pill status-ok';
+            dot.className = 'h-2 w-2 rounded-full bg-success';
             text.textContent = 'Slim 4 · MySQL OK';
             hideBanner();
         } else {
-            badge.className = 'status-pill status-warn';
+            dot.className = 'h-2 w-2 rounded-full bg-warning';
             text.textContent = 'MySQL pendente';
             showBanner('Banco de dados pendente:', res.data.message, 'warning');
         }
@@ -307,9 +288,9 @@
         lowStockThreshold,
         productImage,
         productSpecs,
-        categoryVisual,
         stockBadge,
         stockInlineText,
+        emptyBoxHtml,
         showToast,
         apiRequest,
         renderNotImplemented,

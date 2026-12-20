@@ -1,6 +1,6 @@
 # NexStore — Desafio Técnico PHP Pleno (Slim 4 + Multipáginas)
 
-Bem-vindo ao desafio **NexStore**! Este repositório entrega um **mini e-commerce multipáginas completo** usando **Slim Framework 4 (`slim/slim` + `slim/psr7`)**, **Composer (PSR-4)** e **MySQL via PDO**, conectado 100% diretamente à API REST em `/api/*`.
+Bem-vindo ao desafio **NexStore**! Este repositório entrega um **mini e-commerce multipáginas completo** usando **Slim Framework 4 (`slim/slim` + `slim/psr7`)**, **Tailwind CSS** (tokens do Design System *Editorial Ink & Cobalt*), **Composer (PSR-4)** e **MySQL via PDO**, conectado 100% diretamente à API REST em `/api/*`.
 
 Seu objetivo é **implementar os 9 endpoints REST restantes** (o `GET /api/health` e todas as 8 páginas web já estão prontas).
 
@@ -36,7 +36,8 @@ desafio/
 │   ├── seeds.sql                 # Dados iniciais (8 produtos c/ descrição, 5 cupons, 2 pedidos)
 │   └── setup.php                 # Cria banco, schema e aplica seeds (--fresh recria tudo)
 ├── public/
-│   ├── assets/css/styles.css     # Estilo completo do e-commerce multipáginas
+│   ├── assets/css/styles.css     # Helpers mínimos (Material Symbols + code + toast) complementando Tailwind
+│   ├── assets/images/            # Fotos reais de estúdio do Hero e produtos (extraídas do Stitch)
 │   ├── assets/js/store.js        # Estado compartilhado, carrinho, imagens e HTTP inspector
 │   ├── assets/js/pages.js        # Lógica específica de cada uma das 8 páginas
 │   ├── .htaccess                 # Rewrite para Apache
@@ -59,7 +60,7 @@ desafio/
 │   ├── Repositories/             # Sugestão: camada de acesso a dados (PDO)
 │   └── Services/                 # Sugestão: regras de negócio e transações
 ├── views/
-│   ├── layouts/base.php          # Header, navbar, status da API, HTTP bar e footer
+│   ├── layouts/base.php          # Tailwind config (Stitch tokens), header, status da API, HTTP bar e footer
 │   └── pages/                    # home, product_detail, cart, checkout, orders, order_detail, admin_*, not_found
 ├── .env.example
 ├── composer.json
