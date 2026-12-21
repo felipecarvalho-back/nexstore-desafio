@@ -3,6 +3,19 @@
 -- Schema MySQL (InnoDB / UTF8MB4)
 -- =============================================================================
 
+CREATE TABLE IF NOT EXISTS users (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('customer', 'admin') NOT NULL DEFAULT 'customer',
+    active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_users_role (role),
+    INDEX idx_users_active (active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS products (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     sku VARCHAR(40) NOT NULL UNIQUE,
@@ -34,6 +47,7 @@ CREATE TABLE IF NOT EXISTS coupons (
 
 CREATE TABLE IF NOT EXISTS orders (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NULL,
     customer_name VARCHAR(120) NOT NULL,
     customer_email VARCHAR(150) NOT NULL,
     coupon_id INT UNSIGNED NULL,
@@ -43,8 +57,13 @@ CREATE TABLE IF NOT EXISTS orders (
     status ENUM('confirmed', 'cancelled') NOT NULL DEFAULT 'confirmed',
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     cancelled_at DATETIME NULL,
+    INDEX idx_orders_user (user_id),
     INDEX idx_orders_status (status),
     INDEX idx_orders_created_at (created_at),
+    CONSTRAINT fk_orders_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE,
     CONSTRAINT fk_orders_coupon
         FOREIGN KEY (coupon_id) REFERENCES coupons(id)
         ON DELETE SET NULL

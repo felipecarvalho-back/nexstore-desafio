@@ -25,7 +25,6 @@ $navClass = static fn (bool $active): string => $active
                     </span>
                     <div class="flex items-baseline gap-2">
                         <span class="font-headline text-title-lg tracking-tight text-light-on-surface">NexStore</span>
-                        <span class="hidden sm:inline font-mono text-[11px] uppercase tracking-wider text-light-on-surface-variant">Hardware</span>
                     </div>
                 </a>
 
@@ -37,28 +36,27 @@ $navClass = static fn (bool $active): string => $active
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <button
-                    type="button"
-                    @click="$store.realtime.checkHealth()"
-                    class="inline-flex items-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-mono text-mono-md text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:border-light-outline hover:text-light-on-surface"
-                    title="Status da API e conexão MySQL em tempo real"
-                >
-                    <span
-                        class="h-2 w-2 rounded-full"
-                        :class="{
-                            'bg-success': $store.realtime.health.state === 'ok',
-                            'bg-warning': $store.realtime.health.state === 'warn',
-                            'bg-light-error': $store.realtime.health.state === 'err',
-                            'bg-light-outline': $store.realtime.health.state === 'loading'
-                        }"
-                    ></span>
-                    <span x-text="$store.realtime.health.label">MySQL...</span>
-                </button>
-
-                <a href="<?= !empty($authUser) ? '/admin' : '/login' ?>" class="inline-flex items-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change hover:border-light-outline hover:bg-light-surface-container-low">
-                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true"><?= !empty($authUser) ? 'admin_panel_settings' : 'login' ?></span>
-                    <span><?= !empty($authUser) ? 'Admin' : 'Entrar' ?></span>
-                </a>
+                <?php if (!empty($authUser)):
+                    $isAdminUser = ($authUser['role'] ?? '') === 'admin' || ($authUser['role'] ?? '') === 'Admin';
+                    $userDest = $isAdminUser ? '/admin' : '/pedidos';
+                    $userIcon = $isAdminUser ? 'admin_panel_settings' : 'person';
+                    $userLabel = (string) ($authUser['name'] ?? ($isAdminUser ? 'Admin' : 'Minha Conta'));
+                ?>
+                    <a href="<?= $userDest ?>" class="inline-flex items-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change hover:border-light-outline hover:bg-light-surface-container-low">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true"><?= $userIcon ?></span>
+                        <span class="max-w-[140px] truncate"><?= htmlspecialchars($userLabel, ENT_QUOTES, 'UTF-8') ?></span>
+                    </a>
+                    <form method="POST" action="/logout">
+                        <button type="submit" title="Sair da conta" aria-label="Sair da conta" class="inline-flex h-8 w-8 items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant transition-colors duration-state-change hover:border-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+                        </button>
+                    </form>
+                <?php else: ?>
+                    <a href="/login" class="inline-flex items-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change hover:border-light-outline hover:bg-light-surface-container-low">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">login</span>
+                        <span>Entrar</span>
+                    </a>
+                <?php endif; ?>
 
                 <a href="/carrinho" class="inline-flex items-center justify-center gap-2 rounded bg-light-primary px-3.5 py-1.5 text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                     <span class="material-symbols-outlined text-[17px]" aria-hidden="true">shopping_cart</span>
@@ -93,15 +91,7 @@ $navClass = static fn (bool $active): string => $active
     <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest py-5 text-body-md text-light-on-surface-variant">
         <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-page-margin">
             <div>
-                <strong class="font-semibold text-light-on-surface">NexStore</strong> — Arquitetura <code>Slim 4 MVC</code> + <code>API Tempo Real</code> + <code>PDO MySQL</code>.
-            </div>
-            <div class="flex flex-wrap items-center gap-4">
-                <a href="/" class="transition-colors duration-state-change hover:text-light-on-surface">Vitrine</a>
-                <a href="/carrinho" class="transition-colors duration-state-change hover:text-light-on-surface">Carrinho</a>
-                <a href="/checkout" class="transition-colors duration-state-change hover:text-light-on-surface">Checkout</a>
-                <a href="/pedidos" class="transition-colors duration-state-change hover:text-light-on-surface">Pedidos</a>
-                <a href="/login" class="transition-colors duration-state-change hover:text-light-on-surface">Login</a>
-                <a href="/admin" class="transition-colors duration-state-change hover:text-light-on-surface">Painel Admin</a>
+                <strong class="font-semibold text-light-on-surface">NexStore</strong>
             </div>
         </div>
     </footer>

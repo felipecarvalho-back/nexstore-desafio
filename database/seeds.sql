@@ -3,6 +3,15 @@
 -- Seeds iniciais para desenvolvimento e testes de regras de negócio
 -- =============================================================================
 
+-- Usuários iniciais (hashes bcrypt válidos para password_verify):
+--   Admin   -> admin@nexstore.com.br         | senha: admin123
+--   Cliente -> ana.souza@example.com         | senha: cliente123
+--   Cliente -> marcos.oliveira@example.com   | senha: cliente123
+INSERT IGNORE INTO users (id, name, email, password_hash, role, active) VALUES
+    (1, 'Administrador NexStore', 'admin@nexstore.com.br', '$2y$12$6cx7xE069MDQ3MctP3RHc.nbgitjOUPA1AYF7wDZ9sPBjKgtowdzC', 'admin', 1),
+    (2, 'Ana Carolina Souza', 'ana.souza@example.com', '$2y$12$3VqCpOWsEcHlLHDAhpCzXOBYnOhYQKpJdI6/RipuZKcgh9alS/rdm', 'customer', 1),
+    (3, 'Marcos Oliveira', 'marcos.oliveira@example.com', '$2y$12$3VqCpOWsEcHlLHDAhpCzXOBYnOhYQKpJdI6/RipuZKcgh9alS/rdm', 'customer', 1);
+
 INSERT IGNORE INTO products (id, sku, name, category, description, price, stock, active) VALUES
     (1, 'PER-001', 'Teclado Mecânico RGB Switch Brown', 'Periféricos', 'Layout ABNT2 com switches mecânicos táteis Brown, keycaps double-shot em PBT, iluminação RGB por tecla e cabo USB-C removível.', 349.90, 14, 1),
     (2, 'PER-002', 'Mouse Wireless Ergonômico 16000 DPI', 'Periféricos', 'Sensor óptico de alta precisão até 16000 DPI, conexão dual-mode (2.4 GHz + Bluetooth), 70 horas de bateria e design anatômico para longas jornadas.', 229.90, 22, 1),
@@ -21,9 +30,9 @@ INSERT IGNORE INTO coupons (id, code, type, value, min_order_value, max_uses, us
     (5, 'INATIVO25', 'percentage', 25.00, 0.00, NULL, 0, NULL, 0);
 
 -- Pedido #1: Confirmado com cupom DESC50
-INSERT IGNORE INTO orders (id, customer_name, customer_email, coupon_id, subtotal, discount, total, status, created_at, cancelled_at) VALUES
-    (1, 'Ana Carolina Souza', 'ana.souza@example.com', 2, 579.80, 50.00, 529.80, 'confirmed', DATE_SUB(NOW(), INTERVAL 2 DAY), NULL),
-    (2, 'Marcos Oliveira', 'marcos.oliveira@example.com', NULL, 489.00, 0.00, 489.00, 'cancelled', DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_SUB(NOW(), INTERVAL 18 HOUR));
+INSERT IGNORE INTO orders (id, user_id, customer_name, customer_email, coupon_id, subtotal, discount, total, status, created_at, cancelled_at) VALUES
+    (1, 2, 'Ana Carolina Souza', 'ana.souza@example.com', 2, 579.80, 50.00, 529.80, 'confirmed', DATE_SUB(NOW(), INTERVAL 2 DAY), NULL),
+    (2, 3, 'Marcos Oliveira', 'marcos.oliveira@example.com', NULL, 489.00, 0.00, 489.00, 'cancelled', DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_SUB(NOW(), INTERVAL 18 HOUR));
 
 INSERT IGNORE INTO order_items (id, order_id, product_id, quantity, unit_price, line_total) VALUES
     (1, 1, 1, 1, 349.90, 349.90),

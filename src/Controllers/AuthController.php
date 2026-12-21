@@ -11,7 +11,8 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Controller do Template de Login Administrativo (front-end pronto para integração).
+ * Controller de Autenticação (Login e Cadastro unificados).
+ * O backend identifica o perfil do usuário (admin ou customer) e redireciona para /admin ou /.
  */
 final class AuthController
 {
@@ -20,29 +21,54 @@ final class AuthController
      */
     public function showLogin(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
+        $query = $request->getQueryParams();
+        $tab = ($query['aba'] ?? '') === 'cadastro' ? 'register' : 'login';
+
         return View::render($response, 'auth/login', [
-            'pageTitle' => 'Acesso Administrativo — NexStore',
+            'pageTitle' => 'Entrar ou Criar Conta — NexStore',
+            'initialTab' => $tab,
+        ], 'auth');
+    }
+
+    /**
+     * GET /cadastro
+     */
+    public function showRegister(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    {
+        return View::render($response, 'auth/login', [
+            'pageTitle' => 'Criar Conta — NexStore',
+            'initialTab' => 'register',
         ], 'auth');
     }
 
     /**
      * POST /login
+     *
+     * @todo Validar email e password no banco (password_verify), verificar a coluna role ('admin' | 'customer')
+     *       e redirecionar admin -> /admin e customer -> /.
      */
     public function login(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         $data = (array) ($request->getParsedBody() ?? []);
-        $email = trim((string) ($data['email'] ?? 'admin@nexstore.com.br'));
+        $email = trim((string) ($data['email'] ?? ''));
 
-        // Front-end pronto: grava sessão demonstrativa e redireciona ao Painel Admin.
-        // Opcional (bônus): validar credenciais em tabela users com password_verify().
-        Session::set('auth_user', [
-            'name' => 'Administrador NexStore',
-            'email' => $email !== '' ? $email : 'admin@nexstore.com.br',
-            'role' => 'Admin',
-        ]);
+        Flash::add('warning', "TODO AuthController::login(): autenticar '{$email}' no banco e redirecionar conforme role (admin -> /admin, cliente -> /).");
+        return View::redirect($response, '/login');
+    }
 
-        Flash::add('success', 'Sessão administrativa iniciada (modo template front-end).');
-        return View::redirect($response, '/admin');
+    /**
+     * POST /cadastro
+     *
+     * @todo Validar campos (name, email único, password === password_confirmation),
+     *       salvar novo cliente com password_hash() e iniciar sessão.
+     */
+    public function register(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    {
+        $data = (array) ($request->getParsedBody() ?? []);
+        $name = trim((string) ($data['name'] ?? ''));
+
+        Flash::add('warning', "TODO AuthController::register(): cadastrar usuário '{$name}' no banco e redirecionar para a loja.");
+        return View::redirect($response, '/cadastro');
     }
 
     /**
@@ -51,7 +77,7 @@ final class AuthController
     public function logout(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         Session::remove('auth_user');
-        Flash::add('info', 'Você saiu do painel administrativo.');
+        Flash::add('info', 'Sessão encerrada com sucesso.');
         return View::redirect($response, '/login');
     }
 }

@@ -36,12 +36,12 @@ $couponCode = (string) ($coupon['code'] ?? '');
         <form method="POST" action="/checkout" x-data="liveCoupon(<?= htmlspecialchars(json_encode($couponCode), ENT_QUOTES, 'UTF-8') ?>, <?= (float) $totals['subtotal'] ?>)" class="flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-1.5">
                 <label for="customerName" class="font-label text-label-lg text-light-on-surface">Nome completo</label>
-                <input type="text" id="customerName" name="customer_name" placeholder="Ex.: Marina Costa" required class="w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <input type="text" id="customerName" name="customer_name" value="<?= htmlspecialchars((string) ($authUser['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="Ex.: Marina Costa" required class="w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             </div>
 
             <div class="flex flex-col gap-1.5">
                 <label for="customerEmail" class="font-label text-label-lg text-light-on-surface">E-mail para comprovante</label>
-                <input type="email" id="customerEmail" name="customer_email" placeholder="marina.costa@nexstore.com.br" required class="w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <input type="email" id="customerEmail" name="customer_email" value="<?= htmlspecialchars((string) ($authUser['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="marina.costa@nexstore.com.br" required class="w-full rounded border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             </div>
 
             <div class="flex flex-col gap-2 border-t border-light-outline-variant pt-4">

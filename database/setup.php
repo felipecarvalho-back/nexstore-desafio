@@ -32,7 +32,7 @@ try {
     if ($fresh) {
         echo "[INFO] Flag --fresh detectada: recriando tabelas...\n";
         $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
-        $pdo->exec('DROP TABLE IF EXISTS stock_movements, order_items, orders, coupons, products');
+        $pdo->exec('DROP TABLE IF EXISTS stock_movements, order_items, orders, coupons, products, users');
         $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
     }
 
@@ -41,10 +41,11 @@ try {
         throw new RuntimeException('Não foi possível ler database/schema.sql.');
     }
     $pdo->exec($schemaSql);
-    echo "[OK] Schema aplicado (products, coupons, orders, order_items, stock_movements).\n";
+    echo "[OK] Schema aplicado (users, products, coupons, orders, order_items, stock_movements).\n";
 
     $productCount = (int) $pdo->query('SELECT COUNT(*) FROM products')->fetchColumn();
-    if ($productCount === 0) {
+    $userCount = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
+    if ($productCount === 0 || $userCount === 0) {
         $seedsSql = file_get_contents(__DIR__ . '/seeds.sql');
         if ($seedsSql === false) {
             throw new RuntimeException('Não foi possível ler database/seeds.sql.');
@@ -52,7 +53,7 @@ try {
         $pdo->exec($seedsSql);
         echo "[OK] Seeds iniciais inseridos com sucesso.\n";
     } else {
-        echo "[INFO] Tabela 'products' já possui {$productCount} registro(s). Seeds ignorados (use 'composer db:fresh' para resetar).\n";
+        echo "[INFO] Tabelas já possuem dados ({$userCount} usuários, {$productCount} produtos). Seeds ignorados (use 'composer db:fresh' para resetar).\n";
     }
 
     echo "\nSetup concluído! Execute 'composer serve' para iniciar a aplicação.\n";

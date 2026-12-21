@@ -32,12 +32,18 @@ Todo o **front-end (Loja, Login e Backoffice Admin)**, os **3 layouts**, o **sch
 | `GET /pedidos/{id}` | `OrderController::show` | Comprovante completo do pedido com tabela de itens |
 | `POST /pedidos/{id}/cancelar` | `OrderController::cancel` | **Transação PDO**: cancela pedido e estorna estoque em `stock_movements` |
 
-### 2. Login Administrativo (Layout `views/layouts/auth.php` — *Template Front-end Pronto*)
+### 2. Autenticação Unificada (Layout `views/layouts/auth.php` — *Login & Cadastro*)
 | Método & Rota | Controller | Descrição |
 | --- | --- | --- |
-| `GET /login` | `AuthController::showLogin` | Tela editorial de acesso ao backoffice |
-| `POST /login` | `AuthController::login` | Inicia sessão demonstrativa e redireciona para `/admin` *(bônus: integrar tabela `users`)* |
+| `GET /login` | `AuthController::showLogin` | Tela unificada com abas **Entrar** e **Criar conta** |
+| `POST /login` | `AuthController::login` | Valida usuário na tabela `users` (`password_verify`) e redireciona conforme `role` (`admin` → `/admin`, `customer` → `/`) |
+| `GET /cadastro` | `AuthController::showRegister` | Abre a tela na aba de criação de conta de cliente |
+| `POST /cadastro` | `AuthController::register` | Cadastra novo cliente (`role = 'customer'`) com `password_hash()` |
 | `POST /logout` | `AuthController::logout` | Encerra sessão e retorna para `/login` |
+
+> **Usuários de seed (`database/seeds.sql`):**
+> - **Admin:** `admin@nexstore.com.br` / senha: `admin123` (`role = 'admin'`)
+> - **Cliente:** `ana.souza@example.com` / senha: `cliente123` (`role = 'customer'`)
 
 ### 3. Painel Administrativo (Layout `views/layouts/admin.php` com Sidebar — *Template Front-end Pronto*)
 | Método & Rota | Controller | Descrição |
@@ -71,8 +77,8 @@ desafio/
 │   ├── database.php
 │   └── routes.php                      # Rotas MVC (Loja, Login, Admin) + grupo /api/*
 ├── database/
-│   ├── schema.sql                      # 5 tabelas InnoDB (products, coupons, orders, order_items, stock_movements)
-│   ├── seeds.sql                       # 8 produtos, 5 cupons de teste e 2 pedidos iniciais
+│   ├── schema.sql                      # 6 tabelas InnoDB (users, products, coupons, orders, order_items, stock_movements)
+│   ├── seeds.sql                       # 3 usuários (admin + clientes), 8 produtos, 5 cupons e 2 pedidos iniciais
 │   └── setup.php                       # Setup e reset (--fresh) do banco MySQL
 ├── public/
 │   ├── assets/css/styles.css           # Helpers mínimos complementares ao Tailwind
@@ -84,7 +90,7 @@ desafio/
 │   ├── Controllers/
 │   │   ├── Admin/AdminController.php   # Páginas e ações do Painel Administrativo
 │   │   ├── Api/                        # Endpoints JSON de tempo real (Health, Search, Coupon, Stock)
-│   │   ├── AuthController.php          # Login/Logout do template administrativo
+│   │   ├── AuthController.php          # Login, Cadastro e Logout unificados (admin/customer)
 │   │   ├── CartController.php          # Carrinho via $_SESSION
 │   │   ├── OrderController.php         # Checkout e Pedidos transacionais
 │   │   └── StoreController.php         # Vitrine e Detalhes do Produto
@@ -103,7 +109,7 @@ desafio/
     ├── partials/                       # head.php, flash.php, todo_notice.php, product_card.php
     └── pages/
         ├── store/                      # home, product_detail, cart, checkout, orders, order_detail
-        ├── auth/login.php              # Template de Login Administrativo
+        ├── auth/login.php              # Tela unificada de Login e Cadastro
         ├── admin/                      # dashboard, products, orders, coupons
         └── not_found.php
 ```

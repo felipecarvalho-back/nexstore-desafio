@@ -38,10 +38,12 @@ return static function (App $app): void {
     $app->post('/pedidos/{id:\d+}/cancelar', [OrderController::class, 'cancel']);
 
     // -------------------------------------------------------------------------
-    // Autenticação Administrativa (Template Front-end)
+    // Autenticação Unificada (Login e Cadastro — o backend direciona admin/cliente)
     // -------------------------------------------------------------------------
     $app->get('/login', [AuthController::class, 'showLogin']);
     $app->post('/login', [AuthController::class, 'login']);
+    $app->get('/cadastro', [AuthController::class, 'showRegister']);
+    $app->post('/cadastro', [AuthController::class, 'register']);
     $app->post('/logout', [AuthController::class, 'logout']);
 
     // -------------------------------------------------------------------------
