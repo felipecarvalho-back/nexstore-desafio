@@ -9,6 +9,7 @@ use Src\Core\Session;
 use Src\Core\View;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Src\Repositories\UserRepository;
 
 /**
  * Controller de Autenticação (Login e Cadastro unificados).
@@ -51,9 +52,10 @@ final class AuthController
     {
         $data = (array) ($request->getParsedBody() ?? []);
         $email = trim((string) ($data['email'] ?? ''));
+        $password = (string) ($data['password'] ?? '');
 
-        Flash::add('warning', "TODO AuthController::login(): autenticar '{$email}' no banco e redirecionar conforme role (admin -> /admin, cliente -> /).");
-        return View::redirect($response, '/login');
+        // Flash::add('warning', "TODO AuthController::login(): autenticar '{$email}' no banco e redirecionar conforme role (admin -> /admin, cliente -> /).");
+        // return View::redirect($response, '/login');
     }
 
     /**
