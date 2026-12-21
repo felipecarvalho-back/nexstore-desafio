@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Src\Controllers;
 
+use Exception;
 use Src\Core\Flash;
 use Src\Core\Session;
 use Src\Core\View;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Src\Repositories\UserRepository;
+use Src\Services\AuthService;
 
 /**
  * Controller de Autenticação (Login e Cadastro unificados).
@@ -54,8 +56,19 @@ final class AuthController
         $email = trim((string) ($data['email'] ?? ''));
         $password = (string) ($data['password'] ?? '');
 
-        // Flash::add('warning', "TODO AuthController::login(): autenticar '{$email}' no banco e redirecionar conforme role (admin -> /admin, cliente -> /).");
-        // return View::redirect($response, '/login');
+        try {
+            $authService = new AuthService();
+            $user = $authService->autenticar($email, $password);
+
+            Session::set('auth_user', $user);
+            Flash::add('success', "Bem-vindo(a), {$user['name']}!");
+
+            $destino = ($user['role'] ?? 'customer') === 'admin' ? '/admin' : '/';
+            return View::redirect($response, $destino);
+        } catch (Exception $erro) {
+            Flash::add('error', $erro->getMessage());
+            return View::redirect($response, '/login');
+        }
     }
 
     /**

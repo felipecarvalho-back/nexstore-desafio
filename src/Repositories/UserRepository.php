@@ -18,7 +18,7 @@ class UserRepository
         $stmt->execute(['email' => $email]);
 
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
-        unset($user['email']);
+        
         return $user !== false ? $user : null;
     }
 }
