@@ -1,5 +1,5 @@
 <?php
-use App\Core\Media;
+use Src\Core\Media;
 
 /** @var array<string, mixed> $p */
 /** @var int $lowStockThreshold */

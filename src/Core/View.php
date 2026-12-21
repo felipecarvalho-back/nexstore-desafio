@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Core;
+namespace Src\Core;
 
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;

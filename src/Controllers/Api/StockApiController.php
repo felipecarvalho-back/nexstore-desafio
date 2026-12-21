@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Controllers\Api;
+namespace Src\Controllers\Api;
 
-use App\Core\JsonResponder;
+use Src\Core\JsonResponder;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 

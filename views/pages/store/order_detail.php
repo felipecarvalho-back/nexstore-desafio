@@ -1,5 +1,5 @@
 <?php
-use App\Core\Media;
+use Src\Core\Media;
 
 /** @var int $orderId */
 /** @var array<string, mixed>|null $order */

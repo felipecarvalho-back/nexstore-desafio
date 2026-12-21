@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Controllers\Admin;
+namespace Src\Controllers\Admin;
 
-use App\Core\Flash;
-use App\Core\View;
+use Src\Core\Flash;
+use Src\Core\View;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 

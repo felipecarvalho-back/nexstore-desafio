@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Core\Session;
+use Src\Core\Session;
 use Dotenv\Dotenv;
 
 $rootPath = dirname(__DIR__);

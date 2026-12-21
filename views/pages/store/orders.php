@@ -1,5 +1,5 @@
 <?php
-use App\Core\Media;
+use Src\Core\Media;
 
 /** @var string $statusFilter */
 /** @var array<int, array<string, mixed>> $orders */

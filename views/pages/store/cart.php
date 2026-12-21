@@ -1,5 +1,5 @@
 <?php
-use App\Core\Media;
+use Src\Core\Media;
 
 /** @var array<int, array<string, mixed>> $cartItems */
 /** @var array<string, mixed>|null $coupon */

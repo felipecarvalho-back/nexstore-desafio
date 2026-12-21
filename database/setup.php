@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Core\Database;
+use Src\Core\Database;
 
 require_once dirname(__DIR__) . '/bootstrap/app.php';
 

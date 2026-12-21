@@ -1,5 +1,5 @@
 <?php
-use App\Core\Media;
+use Src\Core\Media;
 
 /** @var array<int, array<string, mixed>> $coupons */
 /** @var string|null $todoHint */

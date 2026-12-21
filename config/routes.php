@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-use App\Controllers\Admin\AdminController;
-use App\Controllers\Api\CatalogApiController;
-use App\Controllers\Api\CouponApiController;
-use App\Controllers\Api\HealthController;
-use App\Controllers\Api\StockApiController;
-use App\Controllers\AuthController;
-use App\Controllers\CartController;
-use App\Controllers\OrderController;
-use App\Controllers\StoreController;
+use Src\Controllers\Admin\AdminController;
+use Src\Controllers\Api\CatalogApiController;
+use Src\Controllers\Api\CouponApiController;
+use Src\Controllers\Api\HealthController;
+use Src\Controllers\Api\StockApiController;
+use Src\Controllers\AuthController;
+use Src\Controllers\CartController;
+use Src\Controllers\OrderController;
+use Src\Controllers\StoreController;
 use Slim\App;
 use Slim\Routing\RouteCollectorProxy;
 

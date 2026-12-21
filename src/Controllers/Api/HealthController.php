@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Controllers\Api;
+namespace Src\Controllers\Api;
 
-use App\Core\Database;
-use App\Core\JsonResponder;
+use Src\Core\Database;
+use Src\Core\JsonResponder;
 use PDOException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;

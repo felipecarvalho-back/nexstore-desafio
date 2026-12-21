@@ -1,5 +1,5 @@
 <?php
-use App\Core\Media;
+use Src\Core\Media;
 
 /** @var array{confirmed_revenue: float, confirmed_orders: int, active_products: int, low_stock_count: int} $stats */
 /** @var array<int, array<string, mixed>> $recentOrders */

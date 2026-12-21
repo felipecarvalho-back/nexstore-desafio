@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Controllers;
+namespace Src\Controllers;
 
-use App\Core\Flash;
-use App\Core\Session;
-use App\Core\View;
+use Src\Core\Flash;
+use Src\Core\Session;
+use Src\Core\View;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 

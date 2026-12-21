@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Core\JsonResponder;
-use App\Core\View;
+use Src\Core\JsonResponder;
+use Src\Core\View;
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Exception\HttpMethodNotAllowedException;
 use Slim\Exception\HttpNotFoundException;
