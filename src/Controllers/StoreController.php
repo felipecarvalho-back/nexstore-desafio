@@ -7,6 +7,7 @@ namespace Src\Controllers;
 use Src\Core\View;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Src\Repositories\ProdutoRepository;
 
 /**
  * Controller MVC da Vitrine e Detalhes de Produto.
@@ -30,9 +31,8 @@ final class StoreController
             'in_stock' => ($query['in_stock'] ?? '') === '1',
             'sort' => (string) ($query['sort'] ?? 'newest'),
         ];
-
-        // @todo Buscar produtos ativos do MySQL aplicando $filters e listar categorias distintas
-        $products = [];
+        $produtoRepository = new ProdutoRepository();
+        $products = $produtoRepository->buscarPorFiltros($filters);
         $categories = ['Periféricos', 'Monitores', 'Hardware', 'Mobiliário', 'Áudio'];
 
         return View::render($response, 'store/home', [
