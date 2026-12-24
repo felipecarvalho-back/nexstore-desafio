@@ -1,4 +1,5 @@
 <?php
+
 /** @var string $pageTitle */
 /** @var string $activeNav */
 /** @var int $cartCount */
@@ -6,15 +7,17 @@
 /** @var array<int, array{type: string, message: string}> $flashes */
 /** @var array<string, mixed>|null $authUser */
 
-$navClass = static fn (bool $active): string => $active
+$navClass = static fn(bool $active): string => $active
     ? 'rounded border border-light-outline-variant bg-light-surface-container-low px-3.5 py-1.5 font-label text-label-lg text-light-on-surface'
     : 'rounded border border-transparent px-3.5 py-1.5 font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface';
 ?>
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
     <?php require BASE_PATH . '/views/partials/head.php'; ?>
 </head>
+
 <body x-data class="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
     <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
         <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-gutter-lg px-page-margin py-gutter-md">
@@ -31,7 +34,9 @@ $navClass = static fn (bool $active): string => $active
                 <nav class="flex flex-wrap items-center gap-1" aria-label="Navegação da loja">
                     <a href="/" class="<?= $navClass($activeNav === 'home') ?>">Vitrine</a>
                     <a href="/pedidos" class="<?= $navClass($activeNav === 'orders') ?>">Meus Pedidos</a>
-                    <a href="/admin" class="rounded border border-transparent px-3.5 py-1.5 font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">Painel Admin</a>
+                    <?php if (!empty($authUser) && $authUser['role'] == 'admin'): ?>
+                        <a href="/admin" class="rounded border border-transparent px-3.5 py-1.5 font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">Painel Admin</a>
+                    <?php endif; ?>
                 </nav>
             </div>
 
@@ -72,8 +77,7 @@ $navClass = static fn (bool $active): string => $active
             x-cloak
             x-show="$store.realtime.banner.visible"
             class="flex flex-wrap items-center justify-between gap-gutter-md rounded-md border border-warning/35 bg-warning-container px-4 py-3 text-body-md text-on-warning-container"
-            role="status"
-        >
+            role="status">
             <div class="flex flex-wrap items-center gap-2">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">database</span>
                 <strong class="font-semibold" x-text="$store.realtime.banner.title"></strong>
@@ -96,4 +100,5 @@ $navClass = static fn (bool $active): string => $active
         </div>
     </footer>
 </body>
+
 </html>
